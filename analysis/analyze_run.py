@@ -372,7 +372,8 @@ def fig_size(les, out):
         for xx, (_, r) in zip(x, g.iterrows()):
             ax.text(xx, r['mean'], f"{int(r['sum'])}/{int(r['count'])}", ha='center', va='bottom', fontsize=7.5, color=INK2)
     ax.set_xticks(range(3), names); ax.set_ylim(0, 1.12); ax.set_ylabel('lesion recall (detected / all)')
-    ax.set_title('Detection by tumour size (pancreas ROI)'); ax.legend(fontsize=8, loc='lower right')
+    ax.set_title('Detection by tumour size (pancreas ROI)', pad=34)
+    ax.legend(fontsize=8, loc='lower center', bbox_to_anchor=(0.5, 1.0), ncol=2)
     save(fig, out, '08_detection_by_size')
 
 
