@@ -17,6 +17,8 @@ Two scoring regions:
                  come from (rsuper_msd.py crops training CTs to the pancreas bbox + TRAIN_MARGIN = 48 mm).
                  The ROI uses the ground-truth pancreas, which is the same assumption as the training data
                  (MSD ground-truth pancreas instead of the paper's nnU-Net organ masks).
+If the predictions themselves were made only inside that ROI (predict config `roi_margin` set, run 2 onwards),
+whole_ct would just repeat pancreas_roi, so only pancreas_roi is scored and plotted.
 """
 import json, os, re, sys, glob
 from concurrent.futures import ProcessPoolExecutor
@@ -29,6 +31,7 @@ CLASSES = ['pancreas', 'pancreas_body', 'pancreas_head', 'pancreas_tail', 'pancr
 MODELS = ['baseline', 'control', 'volume', 'volume_ball']     # narrowed in main() to the models with predictions
 MIN_VOX = 50
 ROI_MARGIN = 48
+REGIONS = ['whole_ct', 'pancreas_roi']                        # narrowed in main() when prediction was ROI-only
 STRUCT = np.ones((3, 3, 3), bool)
 
 # ------------------------------------------------------------------------------------------- scoring
@@ -64,6 +67,8 @@ def score_case(args):
         loc = dict(pred_les_within_10mm=float(np.mean(d <= 10)) if d.size else np.nan,
                    pred_les_beyond_48mm=float(np.mean(d > 48)) if d.size else np.nan)
         for region, sl in [('whole_ct', (slice(None),) * 3), ('pancreas_roi', roi)]:
+            if region not in REGIONS:
+                continue
             les_gt, panc_gt, les_p, panc_p = les_gt_full[sl], panc_gt_full[sl], les_p_full[sl], panc_p_full[sl]
             organ = ndi.binary_dilation(panc_p, structure=STRUCT)
             for variant, lp in [('raw', les_p), ('organ_masked', les_p & organ)]:
@@ -82,11 +87,21 @@ def score_case(args):
     return rows, lesions
 
 
+def predicted_roi_margin(run):
+    """roi_margin used by the prediction step (None = whole CT), read from logs/predict_*.json."""
+    vals = {json.load(open(p)).get('roi_margin') for p in glob.glob(f'{run}/logs/predict_*.json')}
+    return vals.pop() if len(vals) == 1 else None
+
+
+def _set_regions(r):
+    REGIONS[:] = r
+
+
 def score_run(run, data, workers=3):
     ids = pd.read_csv(f'{data}/meta/ids_test.csv')['BDMAP ID'].tolist()
     ids = [b for b in ids if all(os.path.exists(f'{run}/results/test/{m}/{b}.npz') for m in MODELS)]
     rows, lesions = [], []
-    with ProcessPoolExecutor(workers) as ex:
+    with ProcessPoolExecutor(workers, initializer=_set_regions, initargs=(list(REGIONS),)) as ex:
         for k, (r, l) in enumerate(ex.map(score_case, [(run, data, b) for b in ids])):
             rows += r; lesions += l
             print(f'\rscored {k + 1}/{len(ids)}', end='', flush=True)
@@ -282,8 +297,8 @@ def fig_time(run, out):
 def fig_metrics(s, out):
     mets = [('dice_lesion_mean', 'lesion Dice'), ('dice_pancreas', 'pancreas Dice'), ('lesion_recall', 'lesion recall'),
             ('lesion_precision', 'lesion precision'), ('lesion_F1', 'lesion F1')]
-    fig, axes = plt.subplots(2, len(mets), figsize=(15, 6), sharey='col')
-    for r, region in enumerate(['whole_ct', 'pancreas_roi']):
+    fig, axes = plt.subplots(len(REGIONS), len(mets), figsize=(15, 3 * len(REGIONS) + 0.4), sharey='col', squeeze=False)
+    for r, region in enumerate(REGIONS):
         d = s[(s.region == region) & (s.variant == 'raw')].set_index('model').loc[MODELS]
         for c, (k, t) in enumerate(mets):
             ax = axes[r, c]
@@ -296,14 +311,18 @@ def fig_metrics(s, out):
             if r == 0:
                 ax.set_title(t)
         axes[r, 0].set_ylabel({'whole_ct': 'WHOLE CT\n(as evaluated on Kaggle)', 'pancreas_roi': 'PANCREAS ROI\n(pancreas bbox + 48 mm)'}[region])
-    fig.suptitle('Test set (50 MSD CTs): accuracy per method', fontsize=12, fontweight='bold')
+    title = f'Test set ({int(s.n.max())} MSD CTs): accuracy per method'
+    if 'whole_ct' not in REGIONS:
+        title += ' (predicted and scored inside the pancreas ROI)'
+    fig.suptitle(title, fontsize=12, fontweight='bold')
     fig.tight_layout()
     save(fig, out, '04_metrics_per_method')
 
 
 def fig_fp(df, out):
-    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8), sharey=False)
-    for ax, region, t in [(axes[0], 'whole_ct', 'Whole CT'), (axes[1], 'pancreas_roi', 'Pancreas ROI')]:
+    regs = [(r, {'whole_ct': 'Whole CT', 'pancreas_roi': 'Pancreas ROI'}[r]) for r in REGIONS]
+    fig, axes = plt.subplots(1, len(regs), figsize=(5.5 * len(regs) + 0.5, 3.8), sharey=False, squeeze=False)
+    for ax, (region, t) in zip(axes[0], regs):
         d = df[(df.region == region) & (df.variant == 'raw')]
         rng = np.random.default_rng(0)
         for i, m in enumerate(MODELS):
@@ -372,11 +391,14 @@ def fig_size(les, out):
         for xx, (_, r) in zip(x, g.iterrows()):
             ax.text(xx, r['mean'], f"{int(r['sum'])}/{int(r['count'])}", ha='center', va='bottom', fontsize=7.5, color=INK2)
     ax.set_xticks(range(3), names); ax.set_ylim(0, 1.12); ax.set_ylabel('lesion recall (detected / all)')
-    ax.set_title('Detection by tumour size (pancreas ROI)'); ax.legend(fontsize=8, loc='lower right')
+    ax.set_title('Detection by tumour size (pancreas ROI)', pad=34)
+    ax.legend(fontsize=8, loc='lower center', bbox_to_anchor=(0.5, 1.0), ncol=2)
     save(fig, out, '08_detection_by_size')
 
 
 def fig_reports(data, out):
+    if not os.path.exists(f'{data}/meta/report_analysis.csv'):
+        print('no report_analysis.csv: figure 09 not redrawn'); return
     ra = pd.read_csv(f'{data}/meta/report_analysis.csv')
     fig, axes = plt.subplots(1, 2, figsize=(11, 3.6))
     ax = axes[0]
@@ -402,7 +424,7 @@ def fig_example(run, data, df, out):
     cands = [os.path.basename(p)[:-4] for p in glob.glob(f'{data}/eval_npz/BDMAP_*[0-9].npz')
              if os.path.exists(f'{run}/results/test/baseline/{os.path.basename(p)}')]
     if not cands:
-        return
+        print('no test CT and prediction available: figure 10 not redrawn'); return
     bd = sorted(cands)[0]
     img = np.load(f'{data}/eval_npz/{bd}.npz')['arr_0']
     gt = np.load(f'{data}/eval_npz/{bd}_gt.npz')['arr_0']
@@ -420,7 +442,7 @@ def fig_example(run, data, df, out):
     show(axes[0], gt[4] > 0, gt[0] > 0, f'{bd}: ground truth')
     for ax, m in zip(axes[1:], models):
         pr = np.load(f'{run}/results/test/{m}/{bd}.npz')['pred']
-        dsc = df[(df.model == m) & (df.case == bd) & (df.region == 'whole_ct') & (df.variant == 'raw')].dice_lesion.iloc[0]
+        dsc = df[(df.model == m) & (df.case == bd) & (df.region == REGIONS[0]) & (df.variant == 'raw')].dice_lesion.iloc[0]
         show(ax, pr[4] > 0, pr[0] > 0, f'{m} prediction (lesion Dice {dsc:.2f})')
     fig.text(0.5, 0.02, 'green = pancreas, red = tumour, dashed = pancreas ROI (training field of view)', ha='center', fontsize=9, color=INK2)
     save(fig, out, '10_example_slice')
@@ -435,11 +457,18 @@ if __name__ == '__main__':
     run = a.run.rstrip('/\\')
     data = (a.data or f'{run}/rsuper_data').rstrip('/\\')
     MODELS[:] = [m for m in MODELS if os.path.isdir(f'{run}/results/test/{m}')]
+    margin = predicted_roi_margin(run)
+    if margin is not None:
+        REGIONS[:] = ['pancreas_roi']
+        print(f'predictions were made only inside the pancreas ROI (roi_margin {margin} mm): scoring pancreas_roi only')
     out_a, out_f = f'{run}/analysis', f'{run}/figures'
     os.makedirs(out_a, exist_ok=True); os.makedirs(out_f, exist_ok=True)
     cache = f'{out_a}/per_case_metrics.csv'
     if os.path.exists(cache) and not a.rescore:
         df, les = pd.read_csv(cache), pd.read_csv(f'{out_a}/per_lesion.csv')
+        df, les = df[df.region.isin(REGIONS)], les[les.region.isin(REGIONS)]
+        if not MODELS:                                          # predictions not downloaded: use the cached scores
+            MODELS[:] = [m for m in ['baseline', 'control', 'volume', 'volume_ball'] if m in set(df.model)]
     else:
         df, les = score_run(run, data, a.workers)
         df.to_csv(cache, index=False); les.to_csv(f'{out_a}/per_lesion.csv', index=False)
@@ -452,5 +481,10 @@ if __name__ == '__main__':
     print(pr.round(4).to_string(index=False))
     h = histories(run)
     fig_training(h, run, out_f); fig_report_losses(h, out_f); fig_time(run, out_f)
-    fig_metrics(s, out_f); fig_fp(df, out_f); fig_fp_location(df, out_f); fig_paired(pr[pr.metric == 'dice_lesion'], out_f)
+    fig_metrics(s, out_f); fig_fp(df, out_f)
+    if 'whole_ct' in REGIONS:
+        fig_fp_location(df, out_f)
+    elif os.path.exists(f'{out_f}/06_where_predictions_are.png'):
+        os.remove(f'{out_f}/06_where_predictions_are.png')       # nothing is predicted outside the ROI, so the figure is empty
+    fig_paired(pr[pr.metric == 'dice_lesion'], out_f)
     fig_size(les, out_f); fig_reports(data, out_f); fig_example(run, data, df, out_f)

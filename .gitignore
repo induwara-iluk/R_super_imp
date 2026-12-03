@@ -3,3 +3,6 @@
 results/*/exp/**/*.pth
 results/*/results/test/
 results/*/rsuper_data/
+results/*/results/healthy_test/
+results/*/healthy_data/
+__pycache__/

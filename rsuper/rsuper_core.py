@@ -2689,7 +2689,7 @@ class RSuperDataset(torch.utils.data.Dataset):
     * intensity augmentation as the repo: each of 6 transforms with p = 0.3."""
 
     def __init__(self, mask_ids, mask_dir, report_ids=(), report_dir=None, reports_csv=None, crop=96,
-                 cache_dir='/tmp/npy_cache', length=10 ** 7, seed=0):
+                 cache_dir='/tmp/npy_cache', length=10 ** 7, seed=0, extra_report_sets=()):
         self.crop, self.length = crop, length
         os.makedirs(cache_dir, exist_ok=True)
         t0 = time.time()
@@ -2697,11 +2697,19 @@ class RSuperDataset(torch.utils.data.Dataset):
                 for b in mask_ids]
         rep = [(npy_cache(f'{report_dir}/{b}.npz', cache_dir), npy_cache(f'{report_dir}/{b}_gt.npz', cache_dir), b, True)
                for b in report_ids]
+        # extra report sets (improvement notebook: healthy CTs with 'no lesion' reports), each
+        # {'ids': [...], 'dir': npz folder, 'reports': csv}; their rows are added to the report table
+        csvs = [reports_csv] if report_ids else []
+        all_report_ids = list(report_ids)
+        for es in extra_report_sets:
+            rep += [(npy_cache(f'{es["dir"]}/{b}.npz', cache_dir), npy_cache(f'{es["dir"]}/{b}_gt.npz', cache_dir), b, True)
+                    for b in es['ids']]
+            csvs.append(es['reports']); all_report_ids += list(es['ids'])
         print(f'npy cache ready ({len(mask)} mask + {len(rep)} report cases, {time.time()-t0:.0f}s)', flush=True)
         self.reports = {}
         if rep:
-            df = pd.read_csv(reports_csv)
-            for b in report_ids:
+            df = pd.concat([pd.read_csv(c) for c in csvs], ignore_index=True)
+            for b in all_report_ids:
                 rows = df[df['BDMAP ID'] == b]
                 no_lesion = len(rows) == 0 or bool(rows['no lesion'].astype(str).str.lower().eq('true').all())
                 self.reports[b] = None if no_lesion else rows
@@ -2798,6 +2806,91 @@ class RSuperDataset(torch.utils.data.Dataset):
                 'crop_kind': torch.tensor(kind)}
 
 
+# ============================================================================== improvement: local volume loss
+def report_volume_range(diameters, volumes, margin=0.2):
+    """Plausible volume range (mm^3) of the reported tumours.  A report gives two axial diameters a >= c; the
+    third (cranio-caudal) one is unknown.  Ellipsoid volume pi/6 * a * c * x with x between c and a gives
+    [pi/6 a c^2, pi/6 a^2 c]; widened by `margin` for measurement noise.  Summed over the tumours of the item.
+    (The repo uses one number with x = (a + c) / 2, which is 1.12x the true volume at the median here.)"""
+    ok = volumes > 0
+    a = torch.maximum(diameters[..., 0], diameters[..., 1]) * ok
+    c = torch.minimum(diameters[..., 0], diameters[..., 1]) * ok
+    lo = (math.pi / 6 * a * c * c).sum(-1) * (1 - margin)
+    hi = (math.pi / 6 * a * a * c).sum(-1) * (1 + margin)
+    return lo, hi
+
+
+def ball_kernel(radius):
+    r = int(math.ceil(radius))
+    g = torch.arange(-r, r + 1, dtype=torch.float32)
+    zz, yy, xx = torch.meshgrid(g, g, g, indexing='ij')
+    return ((zz ** 2 + yy ** 2 + xx ** 2) <= radius ** 2 + 1e-6).float()
+
+
+def soft_count(logits, sharp=10.0):
+    """Soft indicator of p > 0.5, rescaled to be exactly 0 at p = 0 and 1 at p = 1, so that thousands of
+    near-zero voxels do not add up to a volume."""
+    lo, hi = torch.sigmoid(torch.tensor(-sharp / 2)), torch.sigmoid(torch.tensor(sharp / 2))
+    return ((torch.sigmoid(sharp * (torch.sigmoid(logits) - 0.5)) - lo) / (hi - lo)).clamp(0, 1)
+
+
+def local_volume_loss(logits, chosen_mask, volumes, diameters, scan_logits=None, temp=0.05, sharp=10.0,
+                      ball_margin=0.2, range_margin=0.2, seg_dilation=31, E=500.0):
+    """Local volume loss (improvement of the Volume and Ball Losses; not in the paper).
+
+    'There is one place where a report-sized neighbourhood contains about the reported tumour volume, and the
+    rest of the reported sub-segment is empty.'  No voxel-level pseudo-label is made, so the shape of the
+    tumour inside the neighbourhood is left to the image.
+
+      s       = soft_count(logits): a soft count of voxels above 0.5 (0 at p = 0), so a low-probability haze
+                cannot satisfy the volume (the repo's Volume Loss sums raw probabilities)
+      scan    : a ball of diameter (1 + ball_margin) * largest reported diameter is slid over s (2 mm grid)
+                inside the dilated sub-segment R; position weights w = softmax(fill / (temp * best fill)),
+                i.e. a position with 95 % of the best fill gets weight e^-1 relative to the best one.
+                The scan uses `scan_logits` (the EMA teacher) if given, and is not differentiated
+                (the repo's Ball Loss uses a hard argmax, also without gradient).
+      N       = sum_c w_c * ball(x - c): soft neighbourhood membership in [0, 1]
+      V_in    = sum s * N  must lie in the report range [lo, hi] (scaled by the part of the ball in the patch)
+      V_out   = sum s * (1 - N) * R  should be 0
+    Items without a chosen sub-segment (mask cases, 'no lesion' reports, failed/random crops) give 0 here;
+    their lesion channel is trained by the masked segmentation loss as before.
+    Returns dict(local_in, local_out), each averaged over the batch."""
+    B = logits.shape[0]
+    zero = logits.sum() * 0.0
+    l_in, l_out = [zero] * B, [zero] * B
+    lo_all, hi_all = report_volume_range(diameters, volumes, range_margin)
+    for b in range(B):
+        m = chosen_mask[b, LESION]
+        if m.sum() == 0 or volumes[b].sum() == 0:
+            continue
+        s = soft_count(logits[b, LESION], sharp)
+        R = dilate_volume(m[None, None], seg_dilation)[0, 0] > 0
+        with torch.no_grad():
+            src = s if scan_logits is None else soft_count(scan_logits[b, LESION], sharp)
+            sz = src.shape
+            pad = [0, sz[2] % 2, 0, sz[1] % 2, 0, sz[0] % 2]
+            s2 = F.avg_pool3d(F.pad(src, pad)[None, None], 2)                       # fill fraction per 2 mm cell
+            R2 = F.max_pool3d(F.pad(R.float(), pad)[None, None], 2)[0, 0] > 0
+            ok = volumes[b] > 0
+            a = torch.maximum(diameters[b, :, 0], diameters[b, :, 1])[ok].max().item()
+            rad2 = max(1.0, (1 + ball_margin) * a / 2 / 2)                         # radius in 2 mm cells
+            K = ball_kernel(rad2).to(s.device)
+            kp = K.shape[-1] // 2
+            score = F.conv3d(s2, K[None, None], padding=kp)[0, 0] / K.sum()
+            score = score.masked_fill(~R2, float('-inf'))
+            best = score.max().clamp_min(1e-6)
+            w = torch.softmax(score.flatten() / (temp * best), 0).view_as(score)
+            N2 = F.conv_transpose3d(w[None, None], K[None, None], padding=kp)[0, 0].clamp(0, 1)
+            N = F.interpolate(N2[None, None], scale_factor=2, mode='nearest')[0, 0][:sz[0], :sz[1], :sz[2]]
+            frac = (N.sum() / (K.sum() * 8)).clamp(0, 1)                          # part of the ball inside the patch
+        lo, hi = lo_all[b] * frac, hi_all[b] * frac
+        v_in = (s * N).sum()
+        v_out = (s * (1 - N) * R).sum()
+        l_in[b] = F.relu(lo - v_in) / (lo + E) + F.relu(v_in - hi) / (hi + E)
+        l_out[b] = v_out / (v_out + lo + E)
+    return {'local_in': torch.stack(l_in).mean(), 'local_out': torch.stack(l_out).mean()}
+
+
 # ============================================================================== training
 def lr_multiplier(epoch, warmup, max_epoch):
     """exp_lr_scheduler_with_warmup() in rsuper_train/training/utils.py: exponential warm-up, then poly(0.9)."""
@@ -2832,8 +2925,10 @@ def train(cfg):
     os.chdir(sanity)       # the copied losses write their first few debug volumes to the working directory
     dev = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     ids = lambda p: pd.read_csv(p)['BDMAP ID'].tolist() if p else []
+    extra = [dict(ids=ids(e['ids']), dir=e['dir'], reports=e['reports']) for e in cfg.get('extra_report_sets', [])]
     ds = RSuperDataset(ids(cfg['mask_ids']), cfg['mask_dir'], ids(cfg.get('report_ids')), cfg.get('report_dir'),
-                       cfg.get('reports'), crop=cfg['crop'], cache_dir=cfg['cache_dir'], seed=cfg['seed'])
+                       cfg.get('reports'), crop=cfg['crop'], cache_dir=cfg['cache_dir'], seed=cfg['seed'],
+                       extra_report_sets=extra)
     dl = torch.utils.data.DataLoader(ds, batch_size=cfg['batch'], num_workers=cfg['workers'], pin_memory=True,
                                      persistent_workers=cfg['workers'] > 0,
                                      worker_init_fn=lambda w: (np.random.seed((torch.initial_seed() + w) % 2 ** 32),
@@ -2858,6 +2953,9 @@ def train(cfg):
         print(f'initialised from {cfg["init_from"]} (epoch {s["epoch"]})', flush=True)
     model = nn.DataParallel(net) if dev.type == 'cuda' and torch.cuda.device_count() > 1 else net
     largs = loss_args(cfg)
+    lv_w = float(cfg.get('local_volume_weight', 0.0))
+    if lv_w > 0:
+        print(f'local volume loss: weight {lv_w}, EMA-teacher scan {cfg.get("local_volume_teacher", True)}', flush=True)
     print(f'device {dev} x{max(1, torch.cuda.device_count())} | amp {use_amp} | loss {largs.loss} | report weight '
           f'{largs.report_volume_loss_basic} | tolerance {largs.volume_loss_tolerance} | params '
           f'{sum(p.numel() for p in net.parameters())/1e6:.1f} M', flush=True)
@@ -2879,6 +2977,16 @@ def train(cfg):
             L = calculate_loss(model_output=out, label=b['label'], unk_voxels=b['unk_channels'], args=largs, matcher=None,
                                chosen_segment_mask=b['mask'], tumor_volumes_report=b['volumes'],
                                tumor_diameters=b['diameters'], classes=CLASSES, input_tensor=b['image'])
+            if lv_w > 0:                                   # improvement: local volume loss (main output only)
+                teacher = None
+                if cfg.get('local_volume_teacher', True) and b['mask'].sum() > 0:
+                    with torch.no_grad(), torch.autocast('cuda', dtype=torch.float16, enabled=use_amp):
+                        teacher = ema(b['image'])['segmentation'][0].float()
+                lv = local_volume_loss(out['segmentation'][0], b['mask'], b['volumes'], b['diameters'], scan_logits=teacher,
+                                       range_margin=cfg.get('local_volume_range_margin', 0.2))
+                for k, v in lv.items():
+                    L[k] = lv_w * v
+                    L['overall'] = L['overall'] + lv_w * v
             opt.zero_grad(set_to_none=True)
             scaler.scale(L['overall']).backward()
             scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(net.parameters(), 12.0)
@@ -2965,7 +3073,12 @@ def predict(cfg):
             sl = roi_slices(panc, cfg['roi_margin'])
         prob = sliding_window(net, img[sl], cfg['window'], cfg.get('overlap', 0.5), dev)
         pred[(slice(None),) + sl] = (prob > 0.5).numpy()
-        np.savez_compressed(out, pred=pred, classes=np.array(CLASSES))
+        extra = {}
+        if cfg.get('save_prob'):                         # lesion probability x 255 (uint8), for threshold sweeps
+            pl = np.zeros(tuple(img.shape), np.uint8)
+            pl[sl] = np.round(prob[LESION].numpy() * 255).astype(np.uint8)
+            extra['prob_lesion'] = pl
+        np.savez_compressed(out, pred=pred, classes=np.array(CLASSES), **extra)
         print(f'[{k+1}/{len(ids)}] {bd} {tuple(img.shape)} -> window {tuple(prob.shape[1:])} {time.time()-t0:.1f}s', flush=True)
 
 

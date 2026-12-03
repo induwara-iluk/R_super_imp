@@ -1,0 +1,9 @@
+model,variant,dice_lesion_mean,dice_lesion_sd,dice_pancreas,tp,fp,n_gt_lesions,patient_sens,n,lesion_recall,lesion_precision,lesion_F1
+baseline,organ_masked,0.204,0.265,0.753,30,120,51,1.0,50,0.588,0.2,0.299
+baseline,raw,0.204,0.265,0.753,30,120,51,1.0,50,0.588,0.2,0.299
+control,organ_masked,0.197,0.274,0.76,28,103,51,0.98,50,0.549,0.214,0.308
+control,raw,0.197,0.274,0.76,28,103,51,0.98,50,0.549,0.214,0.308
+volume,organ_masked,0.221,0.271,0.759,36,151,51,1.0,50,0.706,0.193,0.303
+volume,raw,0.221,0.271,0.759,36,151,51,1.0,50,0.706,0.193,0.303
+volume_ball,organ_masked,0.225,0.268,0.757,36,166,51,1.0,50,0.706,0.178,0.285
+volume_ball,raw,0.225,0.267,0.757,36,164,51,1.0,50,0.706,0.18,0.287
