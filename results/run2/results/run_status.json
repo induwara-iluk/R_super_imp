@@ -1,0 +1,110 @@
+{
+ "prep": {
+  "state": "done",
+  "cases": 265,
+  "failed": [],
+  "minutes": 26.4,
+  "updated_h": 0.46
+ },
+ "probe_baseline": {
+  "state": "done",
+  "target_epochs": 1,
+  "cap_h": 0.75,
+  "updated_h": 0.49,
+  "epoch": 1,
+  "hours": 0.02,
+  "sec_per_iter": null,
+  "steady_sec_per_iter": 0.491,
+  "log": "/kaggle/working/logs/probe_baseline.log"
+ },
+ "probe_volume": {
+  "state": "done",
+  "target_epochs": 1,
+  "cap_h": 0.75,
+  "updated_h": 0.52,
+  "epoch": 1,
+  "hours": 0.04,
+  "sec_per_iter": null,
+  "steady_sec_per_iter": 0.794,
+  "log": "/kaggle/working/logs/probe_volume.log"
+ },
+ "probe_volume_ball": {
+  "state": "done",
+  "target_epochs": 1,
+  "cap_h": 0.75,
+  "updated_h": 0.56,
+  "epoch": 1,
+  "hours": 0.04,
+  "sec_per_iter": null,
+  "steady_sec_per_iter": 2.064,
+  "log": "/kaggle/working/logs/probe_volume_ball.log",
+  "crops": "{'mask_case': 53, 'on_segment': 45, 'failed': 5, 'random': 17, 'no_lesion_report': 0}"
+ },
+ "baseline": {
+  "state": "done",
+  "target_epochs": 72,
+  "cap_h": 2.8,
+  "updated_h": 2.61,
+  "epoch": 72,
+  "hours": 2.05,
+  "sec_per_iter": 0.51,
+  "steady_sec_per_iter": 0.507,
+  "log": "/kaggle/working/logs/baseline.log"
+ },
+ "control": {
+  "state": "done",
+  "target_epochs": 36,
+  "cap_h": 1.45,
+  "updated_h": 3.59,
+  "epoch": 36,
+  "hours": 0.98,
+  "sec_per_iter": 0.487,
+  "steady_sec_per_iter": 0.485,
+  "log": "/kaggle/working/logs/control.log",
+  "crops": "{'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}"
+ },
+ "volume": {
+  "state": "done",
+  "target_epochs": 36,
+  "cap_h": 2.28,
+  "updated_h": 5.3,
+  "epoch": 36,
+  "hours": 1.7,
+  "sec_per_iter": 0.849,
+  "steady_sec_per_iter": 0.847,
+  "log": "/kaggle/working/logs/volume.log",
+  "crops": "{'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}"
+ },
+ "volume_ball": {
+  "state": "done",
+  "target_epochs": 36,
+  "cap_h": 5.003691423667802,
+  "updated_h": 9.59,
+  "epoch": 36,
+  "hours": 4.29,
+  "sec_per_iter": 2.127,
+  "steady_sec_per_iter": 2.136,
+  "log": "/kaggle/working/logs/volume_ball.log",
+  "crops": "{'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}"
+ },
+ "eval_baseline": {
+  "state": "done",
+  "updated_h": 9.69,
+  "dice_lesion_raw": 0.204
+ },
+ "eval_control": {
+  "state": "done",
+  "updated_h": 9.8,
+  "dice_lesion_raw": 0.197
+ },
+ "eval_volume": {
+  "state": "done",
+  "updated_h": 9.9,
+  "dice_lesion_raw": 0.221
+ },
+ "eval_volume_ball": {
+  "state": "done",
+  "updated_h": 10.01,
+  "dice_lesion_raw": 0.225
+ }
+}
