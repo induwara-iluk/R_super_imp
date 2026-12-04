@@ -1,0 +1,25 @@
+{
+  "id": "dulminielapatha/notebookdded4b913b",
+  "id_no": 149394803,
+  "title": "notebookdded4b913b",
+  "code_file": "notebookdded4b913b.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "mmxxxx/pancreas-ct-nii"
+  ],
+  "kernel_sources": [
+    "induwarailukkumbura/r-super-1"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaTeslaT4"
+}
