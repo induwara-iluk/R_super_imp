@@ -1,0 +1,38 @@
+{
+ "base_epochs": 72,
+ "ft_epochs": 36,
+ "h_epoch": {
+  "baseline": 0.03,
+  "control": 0.03,
+  "volume": 0.0485,
+  "volume_ball": 0.1261
+ },
+ "base_cap_h": 2.8,
+ "ft_cap_h": {
+  "control": 1.45,
+  "volume": 2.28,
+  "volume_ball": 5.77
+ },
+ "projected_h": {
+  "baseline": 2.16,
+  "control": 1.08,
+  "volume": 1.75,
+  "volume_ball": 4.54
+ },
+ "hours_left_at_plan": 10.74,
+ "probe": {
+  "probe_baseline": {
+   "sec_per_iter": 0.491,
+   "peak_gpu_mib": 2411
+  },
+  "probe_volume": {
+   "sec_per_iter": 0.794,
+   "peak_gpu_mib": 2719
+  },
+  "probe_volume_ball": {
+   "sec_per_iter": 2.064,
+   "peak_gpu_mib": 2809
+  }
+ },
+ "replanned_at_h": 2.61
+}

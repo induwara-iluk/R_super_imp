@@ -1,0 +1,112 @@
+{
+ "prep_healthy": {
+  "state": "done",
+  "train": 50,
+  "test": 22,
+  "failed": [],
+  "minutes": 22.2,
+  "updated_h": 0.37
+ },
+ "probe_plain": {
+  "state": "done",
+  "target_epochs": 1,
+  "cap_h": 0.6,
+  "updated_h": 0.44,
+  "epoch": 1,
+  "hours": 0.06,
+  "steady_sec_per_iter": 0.573,
+  "log": "/kaggle/working/logs/probe_plain.log"
+ },
+ "probe_volume": {
+  "state": "done",
+  "target_epochs": 1,
+  "cap_h": 0.6,
+  "updated_h": 0.46,
+  "epoch": 1,
+  "hours": 0.02,
+  "steady_sec_per_iter": 0.841,
+  "log": "/kaggle/working/logs/probe_volume.log"
+ },
+ "probe_local": {
+  "state": "done",
+  "target_epochs": 1,
+  "cap_h": 0.6,
+  "updated_h": 0.48,
+  "epoch": 1,
+  "hours": 0.02,
+  "steady_sec_per_iter": 0.636,
+  "log": "/kaggle/working/logs/probe_local.log"
+ },
+ "control_H": {
+  "state": "done",
+  "target_epochs": 36,
+  "cap_h": 1.70378,
+  "updated_h": 1.52,
+  "epoch": 36,
+  "hours": 1.04,
+  "steady_sec_per_iter": 0.514,
+  "log": "/kaggle/working/logs/control_H.log"
+ },
+ "localvol_H": {
+  "state": "done",
+  "target_epochs": 36,
+  "cap_h": 1.8839600000000003,
+  "updated_h": 2.78,
+  "epoch": 36,
+  "hours": 1.26,
+  "steady_sec_per_iter": 0.622,
+  "log": "/kaggle/working/logs/localvol_H.log"
+ },
+ "localvol": {
+  "state": "done",
+  "target_epochs": 36,
+  "cap_h": 1.8839600000000003,
+  "updated_h": 4.14,
+  "epoch": 36,
+  "hours": 1.36,
+  "steady_sec_per_iter": 0.677,
+  "log": "/kaggle/working/logs/localvol.log"
+ },
+ "volume_H": {
+  "state": "done",
+  "target_epochs": 36,
+  "cap_h": 2.47026,
+  "updated_h": 5.9,
+  "epoch": 36,
+  "hours": 1.76,
+  "steady_sec_per_iter": 0.871,
+  "log": "/kaggle/working/logs/volume_H.log"
+ },
+ "eval_baseline": {
+  "state": "done",
+  "updated_h": 5.95
+ },
+ "eval_control": {
+  "state": "done",
+  "updated_h": 6.0
+ },
+ "eval_volume": {
+  "state": "done",
+  "updated_h": 6.05
+ },
+ "eval_volume_ball": {
+  "state": "done",
+  "updated_h": 6.1
+ },
+ "eval_control_H": {
+  "state": "done",
+  "updated_h": 6.15
+ },
+ "eval_volume_H": {
+  "state": "done",
+  "updated_h": 6.2
+ },
+ "eval_localvol": {
+  "state": "done",
+  "updated_h": 6.25
+ },
+ "eval_localvol_H": {
+  "state": "done",
+  "updated_h": 6.3
+ }
+}

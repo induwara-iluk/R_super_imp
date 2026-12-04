@@ -1,0 +1,622 @@
+[{"stream_name":"stderr","time":6.725763706,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.725810117,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.725816648,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.725820891,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.300898391,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.300935505,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.300942157,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.300946088,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.34329298,"data":"DATA = /kaggle/working/rsuper_data | prepare data this run: True\n"}
+,{"stream_name":"stdout","time":15.492659771,"data":"torch 2.11.0+cu130 | CUDA True | GPUs 2\n"}
+,{"stream_name":"stdout","time":15.492701958,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":15.49270724,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":15.492711266,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":15.492715006,"data":"\n"}
+,{"stream_name":"stdout","time":15.49271857,"data":"Filesystem      Size  Used Avail Use% Mounted on\n"}
+,{"stream_name":"stdout","time":15.49272223,"data":"/dev/loop2       20G  648K   20G   1% /kaggle/working\n"}
+,{"stream_name":"stdout","time":15.492725856,"data":"overlay         8.0T  5.6T  2.5T  70% /\n"}
+,{"stream_name":"stdout","time":15.492729423,"data":"\n"}
+,{"stream_name":"stderr","time":16.509748734,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":16.509774669,"data":"\n"}
+,{"stream_name":"stderr","time":16.509780413,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":77.400898134,"data":"/kaggle/temp/msd/MSD_Decathlon/Dataset007_Pancreas.zip 12.21 GB\n"}
+,{"stream_name":"stdout","time":77.439891188,"data":"Writing /kaggle/working/rsuper_msd.py\n"}
+,{"stream_name":"stdout","time":87.406665471,"data":"281 cases, 281 with tumour\n"}
+,{"stream_name":"stdout","time":87.406697346,"data":"{'test': 50, 'val': 15, 'mask_train': 50, 'report_only': 150, 'unused': 16}\n"}
+,{"stream_name":"stdout","time":1668.901162793,"data":"converted 265 cases in 26.4 min; failed: []\n"}
+,{"stream_name":"stdout","time":1668.90177916,"data":"  Encrypted Accession Number Tumor ID     Organ                     Tumor Type Tumor Location Tumor Size (mm) Type Certainty        BDMAP ID  no lesion Standardized Organ Standardized Location Unknow Tumor Size\n"}
+,{"stream_name":"stdout","time":1668.901800263,"data":"0         SYN_BDMAP_00000001  tumor 1  pancreas  pancreatic mass (MSD label 2)           head     36.0 x 29.0      synthetic  BDMAP_00000001      False           pancreas                  head                no\n"}
+,{"stream_name":"stdout","time":1668.901806181,"data":"1         SYN_BDMAP_00000004  tumor 1  pancreas  pancreatic mass (MSD label 2)           head     60.0 x 47.0      synthetic  BDMAP_00000004      False           pancreas                  head                no\n"}
+,{"stream_name":"stdout","time":1668.90182152,"data":"2         SYN_BDMAP_00000010  tumor 1  pancreas  pancreatic mass (MSD label 2)           head     59.0 x 45.0      synthetic  BDMAP_00000010      False           pancreas                  head                no\n"}
+,{"stream_name":"stdout","time":1668.901825801,"data":"3         SYN_BDMAP_00000012  tumor 1  pancreas  pancreatic mass (MSD label 2)           head     35.0 x 28.0      synthetic  BDMAP_00000012      False           pancreas                  head                no\n"}
+,{"stream_name":"stdout","time":1668.90182967,"data":"4         SYN_BDMAP_00000021  tumor 1  pancreas  pancreatic mass (MSD label 2)           head     30.0 x 24.0      synthetic  BDMAP_00000021      False           pancreas                  head                no\n"}
+,{"stream_name":"stdout","time":1668.901833337,"data":"5         SYN_BDMAP_00000021  tumor 2  pancreas  pancreatic mass (MSD label 2)           head      13.0 x 8.0      synthetic  BDMAP_00000021      False           pancreas                  head                no\n"}
+,{"stream_name":"stdout","time":1668.901837529,"data":"6         SYN_BDMAP_00000024  tumor 1  pancreas  pancreatic mass (MSD label 2)           head     41.0 x 32.0      synthetic  BDMAP_00000024      False           pancreas                  head                no\n"}
+,{"stream_name":"stdout","time":1668.90184139,"data":"7         SYN_BDMAP_00000028  tumor 1  pancreas  pancreatic mass (MSD label 2)           head     19.0 x 13.0      synthetic  BDMAP_00000028      False           pancreas                  head                no\n"}
+,{"stream_name":"stdout","time":1669.02997305,"data":"               n  tumours_mean  lesion_vox_median\n"}
+,{"stream_name":"stdout","time":1669.030009528,"data":"split                                            \n"}
+,{"stream_name":"stdout","time":1669.030015322,"data":"mask_train    50      1.000000             5982.0\n"}
+,{"stream_name":"stdout","time":1669.030019537,"data":"report_only  150      1.006667             5833.0\n"}
+,{"stream_name":"stdout","time":1669.030027,"data":"test          50      1.020000             4585.5\n"}
+,{"stream_name":"stdout","time":1669.030031025,"data":"val           15      1.000000             6130.0\n"}
+,{"stream_name":"stdout","time":1669.030034962,"data":"cases where the body crop removed pancreas voxels: 0\n"}
+,{"stream_name":"stdout","time":1669.030039297,"data":"report-volume / true-volume at sigma=0: median 1.12, IQR 0.88-1.37, within +-10%: 22%\n"}
+,{"stream_name":"stdout","time":1669.030043565,"data":"report locations:\n"}
+,{"stream_name":"stdout","time":1669.03004735,"data":" head           180\n"}
+,{"stream_name":"stdout","time":1669.030051169,"data":"tail            33\n"}
+,{"stream_name":"stdout","time":1669.030055,"data":"body            24\n"}
+,{"stream_name":"stdout","time":1669.030058938,"data":"head / body     18\n"}
+,{"stream_name":"stdout","time":1669.030062905,"data":"body / tail     12\n"}
+,{"stream_name":"stdout","time":1671.198569467,"data":"9.6G\t/kaggle/working/rsuper_data\n"}
+,{"stream_name":"stdout","time":1671.198610106,"data":"\n"}
+,{"stream_name":"stdout","time":1671.351059063,"data":"Writing /kaggle/working/rsuper_core.py\n"}
+,{"stream_name":"stdout","time":1671.469401096,"data":"[probe_baseline] attempt 0 (from epoch 0, target 1)\n"}
+,{"stream_name":"stdout","time":1689.048683267,"data":"npy cache ready (50 mask + 0 report cases, 14s)\n"}
+,{"stream_name":"stdout","time":1699.181080257,"data":"device cuda x2 | amp True | loss dice | report weight 0.0 | tolerance 0.1 | params 16.5 M\n"}
+,{"stream_name":"stdout","time":1699.265564963,"data":"Starting epoch 1/1 lr 4.54e-08\n"}
+,{"stream_name":"stdout","time":1752.41586451,"data":"epoch 1 done in 53s; segmentation 1.6860 report 0.0000 overall 1.6860 | crops {'mask_case': 120, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":1758.395829528,"data":"[probe_baseline] exit 0 after 1.4 min; checkpoint epoch 1/1\n"}
+,{"stream_name":"stdout","time":1758.590343864,"data":"probe_baseline {'sec_per_iter': 0.491, 'peak_gpu_mib': 2411}\n"}
+,{"stream_name":"stdout","time":1758.593479778,"data":"[probe_volume] attempt 0 (from epoch 0, target 1)\n"}
+,{"stream_name":"stdout","time":1812.650061112,"data":"npy cache ready (50 mask + 150 report cases, 52s)\n"}
+,{"stream_name":"stdout","time":1816.513242486,"data":"initialised from /kaggle/working/exp/probe_baseline/latest.pth (epoch 1)\n"}
+,{"stream_name":"stdout","time":1816.514128519,"data":"device cuda x2 | amp True | loss dice | report weight 0.1 | tolerance 0.1 | params 16.5 M\n"}
+,{"stream_name":"stdout","time":1816.584158901,"data":"Starting epoch 1/1 lr 4.54e-09\n"}
+,{"stream_name":"stdout","time":1891.363373714,"data":"epoch 1 done in 75s; segmentation 1.6838 dice_volume_loss 0.0307 overall 1.7145 | crops {'mask_case': 53, 'on_segment': 45, 'failed': 5, 'random': 17, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":1895.577381034,"data":"[probe_volume] exit 0 after 2.3 min; checkpoint epoch 1/1\n"}
+,{"stream_name":"stdout","time":1895.770831916,"data":"probe_volume {'sec_per_iter': 0.794, 'peak_gpu_mib': 2719}\n"}
+,{"stream_name":"stdout","time":1895.772728167,"data":"[probe_volume_ball] attempt 0 (from epoch 0, target 1)\n"}
+,{"stream_name":"stdout","time":1898.412394332,"data":"npy cache ready (50 mask + 150 report cases, 0s)\n"}
+,{"stream_name":"stdout","time":1900.279888161,"data":"initialised from /kaggle/working/exp/probe_baseline/latest.pth (epoch 1)\n"}
+,{"stream_name":"stdout","time":1900.281293005,"data":"device cuda x2 | amp True | loss ball_dice_last | report weight 0.1 | tolerance 0.1 | params 16.5 M\n"}
+,{"stream_name":"stdout","time":1900.355132027,"data":"Starting epoch 1/1 lr 4.54e-09\n"}
+,{"stream_name":"stdout","time":2040.106458524,"data":"epoch 1 done in 140s; segmentation 1.6838 ball_loss_bce 0.0334 ball_loss_dice 0.0495 dice_volume_loss 0.0155 overall 1.7821 | crops {'mask_case': 53, 'on_segment': 45, 'failed': 5, 'random': 17, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":2041.957652412,"data":"[probe_volume_ball] exit 0 after 2.4 min; checkpoint epoch 1/1\n"}
+,{"stream_name":"stdout","time":2042.152916722,"data":"probe_volume_ball {'sec_per_iter': 2.064, 'peak_gpu_mib': 2809}\n"}
+,{"stream_name":"stdout","time":2042.156510954,"data":"[probe_volume_ball] last epoch report crops: {'mask_case': 53, 'on_segment': 45, 'failed': 5, 'random': 17, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":2042.202234187,"data":"{\n"}
+,{"stream_name":"stdout","time":2042.202259071,"data":" \"base_epochs\": 72,\n"}
+,{"stream_name":"stdout","time":2042.202265119,"data":" \"ft_epochs\": 36,\n"}
+,{"stream_name":"stdout","time":2042.202269451,"data":" \"h_epoch\": {\n"}
+,{"stream_name":"stdout","time":2042.202274007,"data":"  \"baseline\": 0.03,\n"}
+,{"stream_name":"stdout","time":2042.202279137,"data":"  \"control\": 0.03,\n"}
+,{"stream_name":"stdout","time":2042.202284337,"data":"  \"volume\": 0.0485,\n"}
+,{"stream_name":"stdout","time":2042.202289119,"data":"  \"volume_ball\": 0.1261\n"}
+,{"stream_name":"stdout","time":2042.202293514,"data":" },\n"}
+,{"stream_name":"stdout","time":2042.202318643,"data":" \"base_cap_h\": 2.8,\n"}
+,{"stream_name":"stdout","time":2042.202324331,"data":" \"ft_cap_h\": {\n"}
+,{"stream_name":"stdout","time":2042.202328863,"data":"  \"control\": 1.45,\n"}
+,{"stream_name":"stdout","time":2042.202333392,"data":"  \"volume\": 2.28,\n"}
+,{"stream_name":"stdout","time":2042.202351342,"data":"  \"volume_ball\": 5.78\n"}
+,{"stream_name":"stdout","time":2042.202355213,"data":" },\n"}
+,{"stream_name":"stdout","time":2042.202358525,"data":" \"projected_h\": {\n"}
+,{"stream_name":"stdout","time":2042.202361868,"data":"  \"baseline\": 2.16,\n"}
+,{"stream_name":"stdout","time":2042.202365449,"data":"  \"control\": 1.08,\n"}
+,{"stream_name":"stdout","time":2042.202368905,"data":"  \"volume\": 1.75,\n"}
+,{"stream_name":"stdout","time":2042.202372309,"data":"  \"volume_ball\": 4.54\n"}
+,{"stream_name":"stdout","time":2042.202375583,"data":" },\n"}
+,{"stream_name":"stdout","time":2042.202378834,"data":" \"hours_left_at_plan\": 10.74,\n"}
+,{"stream_name":"stdout","time":2042.202382523,"data":" \"probe\": {\n"}
+,{"stream_name":"stdout","time":2042.202386638,"data":"  \"probe_baseline\": {\n"}
+,{"stream_name":"stdout","time":2042.202390627,"data":"   \"sec_per_iter\": 0.491,\n"}
+,{"stream_name":"stdout","time":2042.202394064,"data":"   \"peak_gpu_mib\": 2411\n"}
+,{"stream_name":"stdout","time":2042.2023984,"data":"  },\n"}
+,{"stream_name":"stdout","time":2042.202402218,"data":"  \"probe_volume\": {\n"}
+,{"stream_name":"stdout","time":2042.202406091,"data":"   \"sec_per_iter\": 0.794,\n"}
+,{"stream_name":"stdout","time":2042.202409439,"data":"   \"peak_gpu_mib\": 2719\n"}
+,{"stream_name":"stdout","time":2042.202413175,"data":"  },\n"}
+,{"stream_name":"stdout","time":2042.202416554,"data":"  \"probe_volume_ball\": {\n"}
+,{"stream_name":"stdout","time":2042.202420553,"data":"   \"sec_per_iter\": 2.064,\n"}
+,{"stream_name":"stdout","time":2042.202423969,"data":"   \"peak_gpu_mib\": 2809\n"}
+,{"stream_name":"stdout","time":2042.202427726,"data":"  }\n"}
+,{"stream_name":"stdout","time":2042.202431596,"data":" }\n"}
+,{"stream_name":"stdout","time":2042.202434943,"data":"}\n"}
+,{"stream_name":"stdout","time":2042.250663787,"data":"[baseline] attempt 0 (from epoch 0, target 72)\n"}
+,{"stream_name":"stdout","time":2044.697086977,"data":"npy cache ready (50 mask + 0 report cases, 0s)\n"}
+,{"stream_name":"stdout","time":2046.28875762,"data":"device cuda x2 | amp True | loss dice | report weight 0.0 | tolerance 0.1 | params 16.5 M\n"}
+,{"stream_name":"stdout","time":2046.359870175,"data":"Starting epoch 1/72 lr 4.54e-08\n"}
+,{"stream_name":"stdout","time":2166.019360463,"data":"epoch 1 done in 120s; segmentation 1.6843 report 0.0000 overall 1.6843 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":2166.024011895,"data":"Starting epoch 2/72 lr 5.53e-07\n"}
+,{"stream_name":"stdout","time":2269.637533178,"data":"epoch 2 done in 104s; segmentation 1.6729 report 0.0000 overall 1.6729 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":2269.639546228,"data":"Starting epoch 3/72 lr 6.74e-06\n"}
+,{"stream_name":"stdout","time":2373.439285932,"data":"epoch 3 done in 104s; segmentation 1.5863 report 0.0000 overall 1.5863 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":2373.440650443,"data":"Starting epoch 4/72 lr 8.21e-05\n"}
+,{"stream_name":"stdout","time":2476.213427176,"data":"epoch 4 done in 103s; segmentation 1.4394 report 0.0000 overall 1.4394 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":2476.21843465,"data":"Starting epoch 5/72 lr 1.00e-03\n"}
+,{"stream_name":"stdout","time":2580.645774711,"data":"epoch 5 done in 104s; segmentation 1.1455 report 0.0000 overall 1.1455 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":2580.647354175,"data":"Starting epoch 6/72 lr 9.37e-04\n"}
+,{"stream_name":"stdout","time":2684.493478554,"data":"epoch 6 done in 104s; segmentation 1.0221 report 0.0000 overall 1.0221 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":2684.493732246,"data":"Starting epoch 7/72 lr 9.25e-04\n"}
+,{"stream_name":"stdout","time":2786.954484031,"data":"epoch 7 done in 102s; segmentation 0.9681 report 0.0000 overall 0.9681 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":2786.955928502,"data":"Starting epoch 8/72 lr 9.12e-04\n"}
+,{"stream_name":"stdout","time":2887.384458137,"data":"epoch 8 done in 100s; segmentation 0.9022 report 0.0000 overall 0.9022 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":2887.384504784,"data":"Starting epoch 9/72 lr 8.99e-04\n"}
+,{"stream_name":"stdout","time":2988.694934839,"data":"epoch 9 done in 101s; segmentation 0.8343 report 0.0000 overall 0.8343 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":2988.696535375,"data":"Starting epoch 10/72 lr 8.87e-04\n"}
+,{"stream_name":"stdout","time":3090.271475186,"data":"epoch 10 done in 102s; segmentation 0.7911 report 0.0000 overall 0.7911 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":3090.272349888,"data":"Starting epoch 11/72 lr 8.74e-04\n"}
+,{"stream_name":"stdout","time":3192.829196588,"data":"epoch 11 done in 103s; segmentation 0.7564 report 0.0000 overall 0.7564 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":3192.829238591,"data":"Starting epoch 12/72 lr 8.61e-04\n"}
+,{"stream_name":"stdout","time":3293.376484973,"data":"epoch 12 done in 101s; segmentation 0.7460 report 0.0000 overall 0.7460 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":3293.377146354,"data":"Starting epoch 13/72 lr 8.49e-04\n"}
+,{"stream_name":"stdout","time":3395.758564716,"data":"epoch 13 done in 102s; segmentation 0.7125 report 0.0000 overall 0.7125 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":3395.760844682,"data":"Starting epoch 14/72 lr 8.36e-04\n"}
+,{"stream_name":"stdout","time":3496.912968087,"data":"epoch 14 done in 101s; segmentation 0.6927 report 0.0000 overall 0.6927 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":3496.915275135,"data":"Starting epoch 15/72 lr 8.23e-04\n"}
+,{"stream_name":"stdout","time":3597.433391423,"data":"epoch 15 done in 101s; segmentation 0.6839 report 0.0000 overall 0.6839 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":3597.434178211,"data":"Starting epoch 16/72 lr 8.10e-04\n"}
+,{"stream_name":"stdout","time":3698.512333136,"data":"epoch 16 done in 101s; segmentation 0.6663 report 0.0000 overall 0.6663 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":3698.513690096,"data":"Starting epoch 17/72 lr 7.98e-04\n"}
+,{"stream_name":"stdout","time":3800.880385646,"data":"epoch 17 done in 102s; segmentation 0.6442 report 0.0000 overall 0.6442 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":3800.882114435,"data":"Starting epoch 18/72 lr 7.85e-04\n"}
+,{"stream_name":"stdout","time":3900.659500566,"data":"epoch 18 done in 100s; segmentation 0.6310 report 0.0000 overall 0.6310 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":3900.660851194,"data":"Starting epoch 19/72 lr 7.72e-04\n"}
+,{"stream_name":"stdout","time":3999.924222724,"data":"epoch 19 done in 99s; segmentation 0.6153 report 0.0000 overall 0.6153 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":3999.927393072,"data":"Starting epoch 20/72 lr 7.59e-04\n"}
+,{"stream_name":"stdout","time":4102.65927509,"data":"epoch 20 done in 103s; segmentation 0.5999 report 0.0000 overall 0.5999 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":4102.661451302,"data":"Starting epoch 21/72 lr 7.46e-04\n"}
+,{"stream_name":"stdout","time":4203.412092153,"data":"epoch 21 done in 101s; segmentation 0.6062 report 0.0000 overall 0.6062 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":4203.413910636,"data":"Starting epoch 22/72 lr 7.33e-04\n"}
+,{"stream_name":"stdout","time":4304.389596059,"data":"epoch 22 done in 101s; segmentation 0.5936 report 0.0000 overall 0.5936 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":4304.390928864,"data":"Starting epoch 23/72 lr 7.20e-04\n"}
+,{"stream_name":"stdout","time":4406.573569906,"data":"epoch 23 done in 102s; segmentation 0.5778 report 0.0000 overall 0.5778 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":4406.57452418,"data":"Starting epoch 24/72 lr 7.07e-04\n"}
+,{"stream_name":"stdout","time":4510.487847359,"data":"epoch 24 done in 104s; segmentation 0.5694 report 0.0000 overall 0.5694 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":4510.489568123,"data":"Starting epoch 25/72 lr 6.94e-04\n"}
+,{"stream_name":"stdout","time":4610.377459818,"data":"epoch 25 done in 100s; segmentation 0.5589 report 0.0000 overall 0.5589 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":4610.379005049,"data":"Starting epoch 26/72 lr 6.81e-04\n"}
+,{"stream_name":"stdout","time":4711.497747773,"data":"epoch 26 done in 101s; segmentation 0.5487 report 0.0000 overall 0.5487 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":4711.499685773,"data":"Starting epoch 27/72 lr 6.68e-04\n"}
+,{"stream_name":"stdout","time":4813.134159387,"data":"epoch 27 done in 102s; segmentation 0.5336 report 0.0000 overall 0.5336 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":4813.135671227,"data":"Starting epoch 28/72 lr 6.55e-04\n"}
+,{"stream_name":"stdout","time":4913.660504775,"data":"epoch 28 done in 101s; segmentation 0.5256 report 0.0000 overall 0.5256 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":4913.661914402,"data":"Starting epoch 29/72 lr 6.42e-04\n"}
+,{"stream_name":"stdout","time":5017.827264906,"data":"epoch 29 done in 104s; segmentation 0.5172 report 0.0000 overall 0.5172 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":5017.828967738,"data":"Starting epoch 30/72 lr 6.29e-04\n"}
+,{"stream_name":"stdout","time":5119.792439147,"data":"epoch 30 done in 102s; segmentation 0.5002 report 0.0000 overall 0.5002 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":5119.794087659,"data":"Starting epoch 31/72 lr 6.16e-04\n"}
+,{"stream_name":"stdout","time":5222.363222182,"data":"epoch 31 done in 103s; segmentation 0.5027 report 0.0000 overall 0.5027 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":5222.368831992,"data":"Starting epoch 32/72 lr 6.02e-04\n"}
+,{"stream_name":"stdout","time":5323.771095963,"data":"epoch 32 done in 101s; segmentation 0.4898 report 0.0000 overall 0.4898 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":5323.776006243,"data":"Starting epoch 33/72 lr 5.89e-04\n"}
+,{"stream_name":"stdout","time":5427.726783586,"data":"epoch 33 done in 104s; segmentation 0.4838 report 0.0000 overall 0.4838 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":5427.728558496,"data":"Starting epoch 34/72 lr 5.76e-04\n"}
+,{"stream_name":"stdout","time":5529.8586146,"data":"epoch 34 done in 102s; segmentation 0.4829 report 0.0000 overall 0.4829 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":5529.858670399,"data":"Starting epoch 35/72 lr 5.63e-04\n"}
+,{"stream_name":"stdout","time":5632.42841658,"data":"epoch 35 done in 103s; segmentation 0.4649 report 0.0000 overall 0.4649 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":5632.430159877,"data":"Starting epoch 36/72 lr 5.49e-04\n"}
+,{"stream_name":"stdout","time":5733.711602858,"data":"epoch 36 done in 101s; segmentation 0.4610 report 0.0000 overall 0.4610 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":5733.715263306,"data":"Starting epoch 37/72 lr 5.36e-04\n"}
+,{"stream_name":"stdout","time":5834.904462258,"data":"epoch 37 done in 101s; segmentation 0.4622 report 0.0000 overall 0.4622 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":5834.909367455,"data":"Starting epoch 38/72 lr 5.22e-04\n"}
+,{"stream_name":"stdout","time":5936.048987404,"data":"epoch 38 done in 101s; segmentation 0.4478 report 0.0000 overall 0.4478 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":5936.053902783,"data":"Starting epoch 39/72 lr 5.09e-04\n"}
+,{"stream_name":"stdout","time":6037.89842768,"data":"epoch 39 done in 102s; segmentation 0.4351 report 0.0000 overall 0.4351 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":6037.899078993,"data":"Starting epoch 40/72 lr 4.96e-04\n"}
+,{"stream_name":"stdout","time":6140.872498002,"data":"epoch 40 done in 103s; segmentation 0.4393 report 0.0000 overall 0.4393 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":6140.873488465,"data":"Starting epoch 41/72 lr 4.82e-04\n"}
+,{"stream_name":"stdout","time":6243.517403955,"data":"epoch 41 done in 103s; segmentation 0.4371 report 0.0000 overall 0.4371 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":6243.518432162,"data":"Starting epoch 42/72 lr 4.68e-04\n"}
+,{"stream_name":"stdout","time":6343.878368304,"data":"epoch 42 done in 100s; segmentation 0.4274 report 0.0000 overall 0.4274 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":6343.87993133,"data":"Starting epoch 43/72 lr 4.55e-04\n"}
+,{"stream_name":"stdout","time":6447.856391565,"data":"epoch 43 done in 104s; segmentation 0.4157 report 0.0000 overall 0.4157 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":6447.857111125,"data":"Starting epoch 44/72 lr 4.41e-04\n"}
+,{"stream_name":"stdout","time":6548.325583988,"data":"epoch 44 done in 100s; segmentation 0.4220 report 0.0000 overall 0.4220 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":6548.327211621,"data":"Starting epoch 45/72 lr 4.27e-04\n"}
+,{"stream_name":"stdout","time":6650.339969362,"data":"epoch 45 done in 102s; segmentation 0.4073 report 0.0000 overall 0.4073 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":6650.344033507,"data":"Starting epoch 46/72 lr 4.14e-04\n"}
+,{"stream_name":"stdout","time":6751.699559426,"data":"epoch 46 done in 101s; segmentation 0.4104 report 0.0000 overall 0.4104 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":6751.699634579,"data":"Starting epoch 47/72 lr 4.00e-04\n"}
+,{"stream_name":"stdout","time":6855.204405947,"data":"epoch 47 done in 104s; segmentation 0.3984 report 0.0000 overall 0.3984 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":6855.208125154,"data":"Starting epoch 48/72 lr 3.86e-04\n"}
+,{"stream_name":"stdout","time":6957.989554414,"data":"epoch 48 done in 103s; segmentation 0.4023 report 0.0000 overall 0.4023 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":6957.991380661,"data":"Starting epoch 49/72 lr 3.72e-04\n"}
+,{"stream_name":"stdout","time":7060.794449274,"data":"epoch 49 done in 103s; segmentation 0.3819 report 0.0000 overall 0.3819 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":7060.795424582,"data":"Starting epoch 50/72 lr 3.58e-04\n"}
+,{"stream_name":"stdout","time":7162.440667119,"data":"epoch 50 done in 102s; segmentation 0.3833 report 0.0000 overall 0.3833 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":7162.442032502,"data":"Starting epoch 51/72 lr 3.44e-04\n"}
+,{"stream_name":"stdout","time":7265.935749303,"data":"epoch 51 done in 104s; segmentation 0.3923 report 0.0000 overall 0.3923 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":7265.936985494,"data":"Starting epoch 52/72 lr 3.30e-04\n"}
+,{"stream_name":"stdout","time":7365.226483828,"data":"epoch 52 done in 99s; segmentation 0.3583 report 0.0000 overall 0.3583 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":7365.228693695,"data":"Starting epoch 53/72 lr 3.16e-04\n"}
+,{"stream_name":"stdout","time":7466.643403862,"data":"epoch 53 done in 101s; segmentation 0.3639 report 0.0000 overall 0.3639 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":7466.644503187,"data":"Starting epoch 54/72 lr 3.01e-04\n"}
+,{"stream_name":"stdout","time":7567.975091764,"data":"epoch 54 done in 101s; segmentation 0.3750 report 0.0000 overall 0.3750 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":7567.977156192,"data":"Starting epoch 55/72 lr 2.87e-04\n"}
+,{"stream_name":"stdout","time":7670.920788292,"data":"epoch 55 done in 103s; segmentation 0.3802 report 0.0000 overall 0.3802 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":7670.922823503,"data":"Starting epoch 56/72 lr 2.73e-04\n"}
+,{"stream_name":"stdout","time":7772.244627384,"data":"epoch 56 done in 101s; segmentation 0.3624 report 0.0000 overall 0.3624 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":7772.2466626,"data":"Starting epoch 57/72 lr 2.58e-04\n"}
+,{"stream_name":"stdout","time":7873.555172781,"data":"epoch 57 done in 101s; segmentation 0.3553 report 0.0000 overall 0.3553 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":7873.556971792,"data":"Starting epoch 58/72 lr 2.44e-04\n"}
+,{"stream_name":"stdout","time":7975.423687658,"data":"epoch 58 done in 102s; segmentation 0.3566 report 0.0000 overall 0.3566 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":7975.42691309,"data":"Starting epoch 59/72 lr 2.29e-04\n"}
+,{"stream_name":"stdout","time":8077.965555113,"data":"epoch 59 done in 103s; segmentation 0.3491 report 0.0000 overall 0.3491 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":8077.966764305,"data":"Starting epoch 60/72 lr 2.14e-04\n"}
+,{"stream_name":"stdout","time":8180.346853377,"data":"epoch 60 done in 102s; segmentation 0.3520 report 0.0000 overall 0.3520 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":8180.351573957,"data":"Starting epoch 61/72 lr 1.99e-04\n"}
+,{"stream_name":"stdout","time":8283.292896658,"data":"epoch 61 done in 103s; segmentation 0.3425 report 0.0000 overall 0.3425 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":8283.295622006,"data":"Starting epoch 62/72 lr 1.84e-04\n"}
+,{"stream_name":"stdout","time":8386.924023895,"data":"epoch 62 done in 104s; segmentation 0.3421 report 0.0000 overall 0.3421 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":8386.925688785,"data":"Starting epoch 63/72 lr 1.69e-04\n"}
+,{"stream_name":"stdout","time":8489.644662497,"data":"epoch 63 done in 103s; segmentation 0.3500 report 0.0000 overall 0.3500 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":8489.64712854,"data":"Starting epoch 64/72 lr 1.54e-04\n"}
+,{"stream_name":"stdout","time":8590.701007701,"data":"epoch 64 done in 101s; segmentation 0.3358 report 0.0000 overall 0.3358 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":8590.703589724,"data":"Starting epoch 65/72 lr 1.38e-04\n"}
+,{"stream_name":"stdout","time":8693.557623996,"data":"epoch 65 done in 103s; segmentation 0.3398 report 0.0000 overall 0.3398 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":8693.557801958,"data":"Starting epoch 66/72 lr 1.23e-04\n"}
+,{"stream_name":"stdout","time":8794.380160651,"data":"epoch 66 done in 101s; segmentation 0.3224 report 0.0000 overall 0.3224 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":8794.381925193,"data":"Starting epoch 67/72 lr 1.07e-04\n"}
+,{"stream_name":"stdout","time":8895.780650715,"data":"epoch 67 done in 101s; segmentation 0.3219 report 0.0000 overall 0.3219 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":8895.782196136,"data":"Starting epoch 68/72 lr 9.07e-05\n"}
+,{"stream_name":"stdout","time":8997.858307483,"data":"epoch 68 done in 102s; segmentation 0.3246 report 0.0000 overall 0.3246 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":8997.860094195,"data":"Starting epoch 69/72 lr 7.42e-05\n"}
+,{"stream_name":"stdout","time":9099.036586281,"data":"epoch 69 done in 101s; segmentation 0.3244 report 0.0000 overall 0.3244 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":9099.0406596,"data":"Starting epoch 70/72 lr 5.73e-05\n"}
+,{"stream_name":"stdout","time":9202.104426802,"data":"epoch 70 done in 103s; segmentation 0.3249 report 0.0000 overall 0.3249 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":9202.105153246,"data":"Starting epoch 71/72 lr 3.97e-05\n"}
+,{"stream_name":"stdout","time":9303.088382919,"data":"epoch 71 done in 101s; segmentation 0.3102 report 0.0000 overall 0.3102 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":9303.090978982,"data":"Starting epoch 72/72 lr 2.13e-05\n"}
+,{"stream_name":"stdout","time":9402.772434104,"data":"epoch 72 done in 100s; segmentation 0.3186 report 0.0000 overall 0.3186 | crops {'mask_case': 400, 'on_segment': 0, 'failed': 0, 'random': 0, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":9406.462167183,"data":"[baseline] exit 0 after 122.7 min; checkpoint epoch 72/72\n"}
+,{"stream_name":"stdout","time":9406.729761436,"data":"[control] attempt 0 (from epoch 0, target 36)\n"}
+,{"stream_name":"stdout","time":9410.898887856,"data":"npy cache ready (50 mask + 150 report cases, 0s)\n"}
+,{"stream_name":"stdout","time":9413.271981268,"data":"initialised from /kaggle/working/exp/baseline/latest.pth (epoch 72)\n"}
+,{"stream_name":"stdout","time":9413.273000084,"data":"device cuda x2 | amp True | loss dice | report weight 0.0 | tolerance 0.1 | params 16.5 M\n"}
+,{"stream_name":"stdout","time":9413.3534606,"data":"Starting epoch 1/36 lr 4.54e-09\n"}
+,{"stream_name":"stdout","time":9527.633446166,"data":"epoch 1 done in 114s; segmentation 0.4957 report 0.0000 overall 0.4957 | crops {'mask_case': 193, 'on_segment': 163, 'failed': 12, 'random': 32, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":9527.635008717,"data":"Starting epoch 2/36 lr 6.74e-07\n"}
+,{"stream_name":"stdout","time":9627.537444186,"data":"epoch 2 done in 100s; segmentation 0.4849 report 0.0000 overall 0.4849 | crops {'mask_case': 203, 'on_segment': 176, 'failed': 11, 'random': 10, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":9627.537668414,"data":"Starting epoch 3/36 lr 1.00e-04\n"}
+,{"stream_name":"stdout","time":9725.4165237,"data":"epoch 3 done in 98s; segmentation 0.4769 report 0.0000 overall 0.4769 | crops {'mask_case': 204, 'on_segment': 171, 'failed': 11, 'random': 14, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":9725.417394221,"data":"Starting epoch 4/36 lr 9.25e-05\n"}
+,{"stream_name":"stdout","time":9822.72242976,"data":"epoch 4 done in 97s; segmentation 0.4776 report 0.0000 overall 0.4776 | crops {'mask_case': 193, 'on_segment': 172, 'failed': 14, 'random': 21, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":9822.72247662,"data":"Starting epoch 5/36 lr 8.99e-05\n"}
+,{"stream_name":"stdout","time":9919.693465251,"data":"epoch 5 done in 97s; segmentation 0.4633 report 0.0000 overall 0.4633 | crops {'mask_case': 203, 'on_segment': 168, 'failed': 9, 'random': 20, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":9919.694558583,"data":"Starting epoch 6/36 lr 8.74e-05\n"}
+,{"stream_name":"stdout","time":10019.47645009,"data":"epoch 6 done in 100s; segmentation 0.4628 report 0.0000 overall 0.4628 | crops {'mask_case': 204, 'on_segment': 172, 'failed': 11, 'random': 13, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":10019.478215157,"data":"Starting epoch 7/36 lr 8.49e-05\n"}
+,{"stream_name":"stdout","time":10118.344676216,"data":"epoch 7 done in 99s; segmentation 0.4778 report 0.0000 overall 0.4778 | crops {'mask_case': 193, 'on_segment': 173, 'failed': 13, 'random': 21, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":10118.346781771,"data":"Starting epoch 8/36 lr 8.23e-05\n"}
+,{"stream_name":"stdout","time":10214.495063971,"data":"epoch 8 done in 96s; segmentation 0.4498 report 0.0000 overall 0.4498 | crops {'mask_case': 203, 'on_segment': 168, 'failed': 10, 'random': 19, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":10214.49538499,"data":"Starting epoch 9/36 lr 7.98e-05\n"}
+,{"stream_name":"stdout","time":10311.953417205,"data":"epoch 9 done in 97s; segmentation 0.4543 report 0.0000 overall 0.4543 | crops {'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":10311.954803748,"data":"Starting epoch 10/36 lr 7.72e-05\n"}
+,{"stream_name":"stdout","time":10409.15759403,"data":"epoch 10 done in 97s; segmentation 0.4473 report 0.0000 overall 0.4473 | crops {'mask_case': 193, 'on_segment': 176, 'failed': 12, 'random': 19, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":10409.15959689,"data":"Starting epoch 11/36 lr 7.46e-05\n"}
+,{"stream_name":"stdout","time":10505.906157847,"data":"epoch 11 done in 97s; segmentation 0.4477 report 0.0000 overall 0.4477 | crops {'mask_case': 203, 'on_segment': 166, 'failed': 9, 'random': 22, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":10505.906198906,"data":"Starting epoch 12/36 lr 7.20e-05\n"}
+,{"stream_name":"stdout","time":10602.864173954,"data":"epoch 12 done in 97s; segmentation 0.4415 report 0.0000 overall 0.4415 | crops {'mask_case': 204, 'on_segment': 159, 'failed': 10, 'random': 27, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":10602.865790271,"data":"Starting epoch 13/36 lr 6.94e-05\n"}
+,{"stream_name":"stdout","time":10700.261517525,"data":"epoch 13 done in 97s; segmentation 0.4437 report 0.0000 overall 0.4437 | crops {'mask_case': 193, 'on_segment': 174, 'failed': 12, 'random': 21, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":10700.262741896,"data":"Starting epoch 14/36 lr 6.68e-05\n"}
+,{"stream_name":"stdout","time":10797.703514059,"data":"epoch 14 done in 97s; segmentation 0.4514 report 0.0000 overall 0.4514 | crops {'mask_case': 203, 'on_segment': 167, 'failed': 11, 'random': 19, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":10797.70538347,"data":"Starting epoch 15/36 lr 6.42e-05\n"}
+,{"stream_name":"stdout","time":10896.178221228,"data":"epoch 15 done in 98s; segmentation 0.4383 report 0.0000 overall 0.4383 | crops {'mask_case': 204, 'on_segment': 168, 'failed': 11, 'random': 17, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":10896.179755432,"data":"Starting epoch 16/36 lr 6.16e-05\n"}
+,{"stream_name":"stdout","time":10993.913418817,"data":"epoch 16 done in 98s; segmentation 0.4448 report 0.0000 overall 0.4448 | crops {'mask_case': 193, 'on_segment': 166, 'failed': 14, 'random': 27, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":10993.91428405,"data":"Starting epoch 17/36 lr 5.89e-05\n"}
+,{"stream_name":"stdout","time":11089.917535333,"data":"epoch 17 done in 96s; segmentation 0.4418 report 0.0000 overall 0.4418 | crops {'mask_case': 203, 'on_segment': 167, 'failed': 11, 'random': 19, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":11089.919175301,"data":"Starting epoch 18/36 lr 5.63e-05\n"}
+,{"stream_name":"stdout","time":11187.137080857,"data":"epoch 18 done in 97s; segmentation 0.4339 report 0.0000 overall 0.4339 | crops {'mask_case': 204, 'on_segment': 166, 'failed': 10, 'random': 20, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":11187.138371445,"data":"Starting epoch 19/36 lr 5.36e-05\n"}
+,{"stream_name":"stdout","time":11283.979391618,"data":"epoch 19 done in 97s; segmentation 0.4404 report 0.0000 overall 0.4404 | crops {'mask_case': 193, 'on_segment': 170, 'failed': 12, 'random': 25, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":11283.979713513,"data":"Starting epoch 20/36 lr 5.09e-05\n"}
+,{"stream_name":"stdout","time":11380.654360777,"data":"epoch 20 done in 97s; segmentation 0.4326 report 0.0000 overall 0.4326 | crops {'mask_case': 203, 'on_segment': 165, 'failed': 9, 'random': 23, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":11380.65587067,"data":"Starting epoch 21/36 lr 4.82e-05\n"}
+,{"stream_name":"stdout","time":11476.501644537,"data":"epoch 21 done in 96s; segmentation 0.4367 report 0.0000 overall 0.4367 | crops {'mask_case': 204, 'on_segment': 163, 'failed': 10, 'random': 23, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":11476.503331662,"data":"Starting epoch 22/36 lr 4.55e-05\n"}
+,{"stream_name":"stdout","time":11574.254534591,"data":"epoch 22 done in 98s; segmentation 0.4265 report 0.0000 overall 0.4265 | crops {'mask_case': 193, 'on_segment': 181, 'failed': 13, 'random': 13, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":11574.256634326,"data":"Starting epoch 23/36 lr 4.27e-05\n"}
+,{"stream_name":"stdout","time":11671.244400967,"data":"epoch 23 done in 97s; segmentation 0.4310 report 0.0000 overall 0.4310 | crops {'mask_case': 203, 'on_segment': 166, 'failed': 9, 'random': 22, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":11671.244469056,"data":"Starting epoch 24/36 lr 4.00e-05\n"}
+,{"stream_name":"stdout","time":11770.420469059,"data":"epoch 24 done in 99s; segmentation 0.4313 report 0.0000 overall 0.4313 | crops {'mask_case': 204, 'on_segment': 171, 'failed': 11, 'random': 14, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":11770.422209783,"data":"Starting epoch 25/36 lr 3.72e-05\n"}
+,{"stream_name":"stdout","time":11868.818349405,"data":"epoch 25 done in 98s; segmentation 0.4337 report 0.0000 overall 0.4337 | crops {'mask_case': 193, 'on_segment': 179, 'failed': 13, 'random': 15, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":11868.82026061,"data":"Starting epoch 26/36 lr 3.44e-05\n"}
+,{"stream_name":"stdout","time":11965.962967758,"data":"epoch 26 done in 97s; segmentation 0.4283 report 0.0000 overall 0.4283 | crops {'mask_case': 203, 'on_segment': 174, 'failed': 11, 'random': 12, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":11965.964397541,"data":"Starting epoch 27/36 lr 3.16e-05\n"}
+,{"stream_name":"stdout","time":12065.020235301,"data":"epoch 27 done in 99s; segmentation 0.4296 report 0.0000 overall 0.4296 | crops {'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":12065.021587615,"data":"Starting epoch 28/36 lr 2.87e-05\n"}
+,{"stream_name":"stdout","time":12162.621204182,"data":"epoch 28 done in 98s; segmentation 0.4371 report 0.0000 overall 0.4371 | crops {'mask_case': 193, 'on_segment': 172, 'failed': 14, 'random': 21, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":12162.622635278,"data":"Starting epoch 29/36 lr 2.58e-05\n"}
+,{"stream_name":"stdout","time":12261.223501618,"data":"epoch 29 done in 99s; segmentation 0.4191 report 0.0000 overall 0.4191 | crops {'mask_case': 203, 'on_segment': 166, 'failed': 10, 'random': 21, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":12261.224676061,"data":"Starting epoch 30/36 lr 2.29e-05\n"}
+,{"stream_name":"stdout","time":12360.622072128,"data":"epoch 30 done in 99s; segmentation 0.4176 report 0.0000 overall 0.4176 | crops {'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":12360.624413034,"data":"Starting epoch 31/36 lr 1.99e-05\n"}
+,{"stream_name":"stdout","time":12457.18546226,"data":"epoch 31 done in 97s; segmentation 0.4226 report 0.0000 overall 0.4226 | crops {'mask_case': 193, 'on_segment': 166, 'failed': 13, 'random': 28, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":12457.185517591,"data":"Starting epoch 32/36 lr 1.69e-05\n"}
+,{"stream_name":"stdout","time":12553.759560944,"data":"epoch 32 done in 97s; segmentation 0.4261 report 0.0000 overall 0.4261 | crops {'mask_case': 203, 'on_segment': 171, 'failed': 11, 'random': 15, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":12553.761290186,"data":"Starting epoch 33/36 lr 1.38e-05\n"}
+,{"stream_name":"stdout","time":12650.084443358,"data":"epoch 33 done in 96s; segmentation 0.4142 report 0.0000 overall 0.4142 | crops {'mask_case': 204, 'on_segment': 163, 'failed': 10, 'random': 23, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":12650.086003581,"data":"Starting epoch 34/36 lr 1.07e-05\n"}
+,{"stream_name":"stdout","time":12745.315471603,"data":"epoch 34 done in 95s; segmentation 0.4349 report 0.0000 overall 0.4349 | crops {'mask_case': 193, 'on_segment': 164, 'failed': 14, 'random': 29, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":12745.316258388,"data":"Starting epoch 35/36 lr 7.42e-06\n"}
+,{"stream_name":"stdout","time":12841.053860155,"data":"epoch 35 done in 96s; segmentation 0.4231 report 0.0000 overall 0.4231 | crops {'mask_case': 203, 'on_segment': 159, 'failed': 10, 'random': 28, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":12841.055762581,"data":"Starting epoch 36/36 lr 3.97e-06\n"}
+,{"stream_name":"stdout","time":12937.884444838,"data":"epoch 36 done in 97s; segmentation 0.4200 report 0.0000 overall 0.4200 | crops {'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":12942.58804492,"data":"[control] exit 0 after 58.9 min; checkpoint epoch 36/36\n"}
+,{"stream_name":"stdout","time":12942.861376856,"data":"[control] last epoch report crops: {'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":12942.861417529,"data":"[volume] attempt 0 (from epoch 0, target 36)\n"}
+,{"stream_name":"stdout","time":12946.873324001,"data":"npy cache ready (50 mask + 150 report cases, 0s)\n"}
+,{"stream_name":"stdout","time":12949.155048121,"data":"initialised from /kaggle/working/exp/baseline/latest.pth (epoch 72)\n"}
+,{"stream_name":"stdout","time":12949.156388393,"data":"device cuda x2 | amp True | loss dice | report weight 0.1 | tolerance 0.1 | params 16.5 M\n"}
+,{"stream_name":"stdout","time":12949.23641993,"data":"Starting epoch 1/36 lr 4.54e-09\n"}
+,{"stream_name":"stdout","time":13132.509499638,"data":"epoch 1 done in 183s; segmentation 0.4957 dice_volume_loss 0.0156 overall 0.5113 | crops {'mask_case': 193, 'on_segment': 163, 'failed': 12, 'random': 32, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":13132.511660674,"data":"Starting epoch 2/36 lr 6.74e-07\n"}
+,{"stream_name":"stdout","time":13303.252531085,"data":"epoch 2 done in 171s; segmentation 0.4849 dice_volume_loss 0.0158 overall 0.5007 | crops {'mask_case': 203, 'on_segment': 176, 'failed': 11, 'random': 10, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":13303.254449055,"data":"Starting epoch 3/36 lr 1.00e-04\n"}
+,{"stream_name":"stdout","time":13473.32282062,"data":"epoch 3 done in 170s; segmentation 0.4778 dice_volume_loss 0.0133 overall 0.4911 | crops {'mask_case': 204, 'on_segment': 171, 'failed': 11, 'random': 14, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":13473.328429365,"data":"Starting epoch 4/36 lr 9.25e-05\n"}
+,{"stream_name":"stdout","time":13643.376763305,"data":"epoch 4 done in 170s; segmentation 0.4790 dice_volume_loss 0.0110 overall 0.4900 | crops {'mask_case': 193, 'on_segment': 172, 'failed': 14, 'random': 21, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":13643.378363107,"data":"Starting epoch 5/36 lr 8.99e-05\n"}
+,{"stream_name":"stdout","time":13813.383086438,"data":"epoch 5 done in 170s; segmentation 0.4649 dice_volume_loss 0.0105 overall 0.4754 | crops {'mask_case': 203, 'on_segment': 168, 'failed': 9, 'random': 20, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":13813.38438849,"data":"Starting epoch 6/36 lr 8.74e-05\n"}
+,{"stream_name":"stdout","time":13984.169785415,"data":"epoch 6 done in 171s; segmentation 0.4647 dice_volume_loss 0.0106 overall 0.4753 | crops {'mask_case': 204, 'on_segment': 172, 'failed': 11, 'random': 13, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":13984.171412244,"data":"Starting epoch 7/36 lr 8.49e-05\n"}
+,{"stream_name":"stdout","time":14154.296062451,"data":"epoch 7 done in 170s; segmentation 0.4781 dice_volume_loss 0.0094 overall 0.4875 | crops {'mask_case': 193, 'on_segment': 173, 'failed': 13, 'random': 21, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":14154.297801593,"data":"Starting epoch 8/36 lr 8.23e-05\n"}
+,{"stream_name":"stdout","time":14324.376337635,"data":"epoch 8 done in 170s; segmentation 0.4513 dice_volume_loss 0.0090 overall 0.4603 | crops {'mask_case': 203, 'on_segment': 168, 'failed': 10, 'random': 19, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":14324.376392398,"data":"Starting epoch 9/36 lr 7.98e-05\n"}
+,{"stream_name":"stdout","time":14495.073932333,"data":"epoch 9 done in 171s; segmentation 0.4554 dice_volume_loss 0.0085 overall 0.4639 | crops {'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":14495.07938868,"data":"Starting epoch 10/36 lr 7.72e-05\n"}
+,{"stream_name":"stdout","time":14664.871647675,"data":"epoch 10 done in 170s; segmentation 0.4495 dice_volume_loss 0.0093 overall 0.4588 | crops {'mask_case': 193, 'on_segment': 176, 'failed': 12, 'random': 19, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":14664.873319959,"data":"Starting epoch 11/36 lr 7.46e-05\n"}
+,{"stream_name":"stdout","time":14835.290822774,"data":"epoch 11 done in 170s; segmentation 0.4498 dice_volume_loss 0.0092 overall 0.4590 | crops {'mask_case': 203, 'on_segment': 166, 'failed': 9, 'random': 22, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":14835.291154095,"data":"Starting epoch 12/36 lr 7.20e-05\n"}
+,{"stream_name":"stdout","time":15004.873473619,"data":"epoch 12 done in 170s; segmentation 0.4421 dice_volume_loss 0.0069 overall 0.4490 | crops {'mask_case': 204, 'on_segment': 159, 'failed': 10, 'random': 27, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":15004.875715548,"data":"Starting epoch 13/36 lr 6.94e-05\n"}
+,{"stream_name":"stdout","time":15174.832428933,"data":"epoch 13 done in 170s; segmentation 0.4453 dice_volume_loss 0.0082 overall 0.4535 | crops {'mask_case': 193, 'on_segment': 174, 'failed': 12, 'random': 21, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":15174.834232237,"data":"Starting epoch 14/36 lr 6.68e-05\n"}
+,{"stream_name":"stdout","time":15344.580403285,"data":"epoch 14 done in 170s; segmentation 0.4526 dice_volume_loss 0.0077 overall 0.4603 | crops {'mask_case': 203, 'on_segment': 167, 'failed': 11, 'random': 19, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":15344.5821062,"data":"Starting epoch 15/36 lr 6.42e-05\n"}
+,{"stream_name":"stdout","time":15514.437399082,"data":"epoch 15 done in 170s; segmentation 0.4406 dice_volume_loss 0.0067 overall 0.4473 | crops {'mask_case': 204, 'on_segment': 168, 'failed': 11, 'random': 17, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":15514.438183692,"data":"Starting epoch 16/36 lr 6.16e-05\n"}
+,{"stream_name":"stdout","time":15684.096430744,"data":"epoch 16 done in 170s; segmentation 0.4465 dice_volume_loss 0.0077 overall 0.4542 | crops {'mask_case': 193, 'on_segment': 166, 'failed': 14, 'random': 27, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":15684.096468864,"data":"Starting epoch 17/36 lr 5.89e-05\n"}
+,{"stream_name":"stdout","time":15853.335724069,"data":"epoch 17 done in 169s; segmentation 0.4438 dice_volume_loss 0.0069 overall 0.4507 | crops {'mask_case': 203, 'on_segment': 167, 'failed': 11, 'random': 19, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":15853.335928621,"data":"Starting epoch 18/36 lr 5.63e-05\n"}
+,{"stream_name":"stdout","time":16022.095471767,"data":"epoch 18 done in 169s; segmentation 0.4361 dice_volume_loss 0.0064 overall 0.4425 | crops {'mask_case': 204, 'on_segment': 166, 'failed': 10, 'random': 20, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":16022.095512581,"data":"Starting epoch 19/36 lr 5.36e-05\n"}
+,{"stream_name":"stdout","time":16191.267518905,"data":"epoch 19 done in 169s; segmentation 0.4423 dice_volume_loss 0.0066 overall 0.4489 | crops {'mask_case': 193, 'on_segment': 170, 'failed': 12, 'random': 25, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":16191.267922601,"data":"Starting epoch 20/36 lr 5.09e-05\n"}
+,{"stream_name":"stdout","time":16360.130177555,"data":"epoch 20 done in 169s; segmentation 0.4349 dice_volume_loss 0.0070 overall 0.4419 | crops {'mask_case': 203, 'on_segment': 165, 'failed': 9, 'random': 23, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":16360.130219813,"data":"Starting epoch 21/36 lr 4.82e-05\n"}
+,{"stream_name":"stdout","time":16528.990430736,"data":"epoch 21 done in 169s; segmentation 0.4382 dice_volume_loss 0.0058 overall 0.4440 | crops {'mask_case': 204, 'on_segment': 163, 'failed': 10, 'random': 23, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":16528.994775715,"data":"Starting epoch 22/36 lr 4.55e-05\n"}
+,{"stream_name":"stdout","time":16698.351356186,"data":"epoch 22 done in 169s; segmentation 0.4281 dice_volume_loss 0.0063 overall 0.4344 | crops {'mask_case': 193, 'on_segment': 181, 'failed': 13, 'random': 13, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":16698.351403564,"data":"Starting epoch 23/36 lr 4.27e-05\n"}
+,{"stream_name":"stdout","time":16867.646523354,"data":"epoch 23 done in 169s; segmentation 0.4326 dice_volume_loss 0.0066 overall 0.4392 | crops {'mask_case': 203, 'on_segment': 166, 'failed': 9, 'random': 22, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":16867.648043126,"data":"Starting epoch 24/36 lr 4.00e-05\n"}
+,{"stream_name":"stdout","time":17037.870561976,"data":"epoch 24 done in 170s; segmentation 0.4333 dice_volume_loss 0.0063 overall 0.4396 | crops {'mask_case': 204, 'on_segment': 171, 'failed': 11, 'random': 14, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":17037.872484376,"data":"Starting epoch 25/36 lr 3.72e-05\n"}
+,{"stream_name":"stdout","time":17207.717466426,"data":"epoch 25 done in 170s; segmentation 0.4355 dice_volume_loss 0.0065 overall 0.4421 | crops {'mask_case': 193, 'on_segment': 179, 'failed': 13, 'random': 15, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":17207.717951691,"data":"Starting epoch 26/36 lr 3.44e-05\n"}
+,{"stream_name":"stdout","time":17377.366092167,"data":"epoch 26 done in 170s; segmentation 0.4304 dice_volume_loss 0.0063 overall 0.4367 | crops {'mask_case': 203, 'on_segment': 174, 'failed': 11, 'random': 12, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":17377.367550126,"data":"Starting epoch 27/36 lr 3.16e-05\n"}
+,{"stream_name":"stdout","time":17547.223390048,"data":"epoch 27 done in 170s; segmentation 0.4313 dice_volume_loss 0.0057 overall 0.4370 | crops {'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":17547.224792967,"data":"Starting epoch 28/36 lr 2.87e-05\n"}
+,{"stream_name":"stdout","time":17716.805024721,"data":"epoch 28 done in 170s; segmentation 0.4386 dice_volume_loss 0.0063 overall 0.4449 | crops {'mask_case': 193, 'on_segment': 172, 'failed': 14, 'random': 21, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":17716.806783564,"data":"Starting epoch 29/36 lr 2.58e-05\n"}
+,{"stream_name":"stdout","time":17885.748999248,"data":"epoch 29 done in 169s; segmentation 0.4211 dice_volume_loss 0.0060 overall 0.4272 | crops {'mask_case': 203, 'on_segment': 166, 'failed': 10, 'random': 21, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":17885.750811624,"data":"Starting epoch 30/36 lr 2.29e-05\n"}
+,{"stream_name":"stdout","time":18053.938271437,"data":"epoch 30 done in 168s; segmentation 0.4196 dice_volume_loss 0.0060 overall 0.4256 | crops {'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":18053.941715728,"data":"Starting epoch 31/36 lr 1.99e-05\n"}
+,{"stream_name":"stdout","time":18222.605842596,"data":"epoch 31 done in 169s; segmentation 0.4245 dice_volume_loss 0.0061 overall 0.4307 | crops {'mask_case': 193, 'on_segment': 166, 'failed': 13, 'random': 28, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":18222.607720558,"data":"Starting epoch 32/36 lr 1.69e-05\n"}
+,{"stream_name":"stdout","time":18392.845556897,"data":"epoch 32 done in 170s; segmentation 0.4280 dice_volume_loss 0.0060 overall 0.4340 | crops {'mask_case': 203, 'on_segment': 171, 'failed': 11, 'random': 15, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":18392.8456207,"data":"Starting epoch 33/36 lr 1.38e-05\n"}
+,{"stream_name":"stdout","time":18562.061189188,"data":"epoch 33 done in 169s; segmentation 0.4160 dice_volume_loss 0.0047 overall 0.4207 | crops {'mask_case': 204, 'on_segment': 163, 'failed': 10, 'random': 23, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":18562.063137422,"data":"Starting epoch 34/36 lr 1.07e-05\n"}
+,{"stream_name":"stdout","time":18731.311381943,"data":"epoch 34 done in 169s; segmentation 0.4364 dice_volume_loss 0.0053 overall 0.4417 | crops {'mask_case': 193, 'on_segment': 164, 'failed': 14, 'random': 29, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":18731.313675731,"data":"Starting epoch 35/36 lr 7.42e-06\n"}
+,{"stream_name":"stdout","time":18900.933537903,"data":"epoch 35 done in 170s; segmentation 0.4250 dice_volume_loss 0.0053 overall 0.4302 | crops {'mask_case': 203, 'on_segment': 159, 'failed': 10, 'random': 28, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":18900.93446323,"data":"Starting epoch 36/36 lr 3.97e-06\n"}
+,{"stream_name":"stdout","time":19070.521822802,"data":"epoch 36 done in 170s; segmentation 0.4213 dice_volume_loss 0.0056 overall 0.4269 | crops {'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":19074.823619111,"data":"[volume] exit 0 after 102.2 min; checkpoint epoch 36/36\n"}
+,{"stream_name":"stdout","time":19075.052847043,"data":"[volume] last epoch report crops: {'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":19075.052886054,"data":"[volume_ball] attempt 0 (from epoch 0, target 36)\n"}
+,{"stream_name":"stdout","time":19078.999996676,"data":"npy cache ready (50 mask + 150 report cases, 0s)\n"}
+,{"stream_name":"stdout","time":19081.255097,"data":"initialised from /kaggle/working/exp/baseline/latest.pth (epoch 72)\n"}
+,{"stream_name":"stdout","time":19081.255958258,"data":"device cuda x2 | amp True | loss ball_dice_last | report weight 0.1 | tolerance 0.1 | params 16.5 M\n"}
+,{"stream_name":"stdout","time":19081.3374605,"data":"Starting epoch 1/36 lr 4.54e-09\n"}
+,{"stream_name":"stdout","time":19535.112285586,"data":"epoch 1 done in 454s; segmentation 0.4957 ball_loss_bce 0.0026 ball_loss_dice 0.0422 dice_volume_loss 0.0076 overall 0.5481 | crops {'mask_case': 193, 'on_segment': 163, 'failed': 12, 'random': 32, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":19535.112344248,"data":"Starting epoch 2/36 lr 6.74e-07\n"}
+,{"stream_name":"stdout","time":19982.893438735,"data":"epoch 2 done in 448s; segmentation 0.4849 ball_loss_bce 0.0026 ball_loss_dice 0.0410 dice_volume_loss 0.0078 overall 0.5362 | crops {'mask_case': 203, 'on_segment': 176, 'failed': 11, 'random': 10, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":19982.893532243,"data":"Starting epoch 3/36 lr 1.00e-04\n"}
+,{"stream_name":"stdout","time":20410.814510953,"data":"epoch 3 done in 428s; segmentation 0.4780 ball_loss_bce 0.0019 ball_loss_dice 0.0393 dice_volume_loss 0.0067 overall 0.5259 | crops {'mask_case': 204, 'on_segment': 171, 'failed': 11, 'random': 14, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":20410.818687859,"data":"Starting epoch 4/36 lr 9.25e-05\n"}
+,{"stream_name":"stdout","time":20860.856210419,"data":"epoch 4 done in 450s; segmentation 0.4788 ball_loss_bce 0.0018 ball_loss_dice 0.0387 dice_volume_loss 0.0056 overall 0.5249 | crops {'mask_case': 193, 'on_segment': 172, 'failed': 14, 'random': 21, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":20860.857708925,"data":"Starting epoch 5/36 lr 8.99e-05\n"}
+,{"stream_name":"stdout","time":21271.582477529,"data":"epoch 5 done in 411s; segmentation 0.4650 ball_loss_bce 0.0014 ball_loss_dice 0.0382 dice_volume_loss 0.0053 overall 0.5099 | crops {'mask_case': 203, 'on_segment': 168, 'failed': 9, 'random': 20, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":21271.583935687,"data":"Starting epoch 6/36 lr 8.74e-05\n"}
+,{"stream_name":"stdout","time":21684.382535649,"data":"epoch 6 done in 413s; segmentation 0.4645 ball_loss_bce 0.0013 ball_loss_dice 0.0377 dice_volume_loss 0.0054 overall 0.5089 | crops {'mask_case': 204, 'on_segment': 172, 'failed': 11, 'random': 13, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":21684.384012239,"data":"Starting epoch 7/36 lr 8.49e-05\n"}
+,{"stream_name":"stdout","time":22117.298398319,"data":"epoch 7 done in 433s; segmentation 0.4784 ball_loss_bce 0.0014 ball_loss_dice 0.0369 dice_volume_loss 0.0048 overall 0.5215 | crops {'mask_case': 193, 'on_segment': 173, 'failed': 13, 'random': 21, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":22117.300134484,"data":"Starting epoch 8/36 lr 8.23e-05\n"}
+,{"stream_name":"stdout","time":22563.801319044,"data":"epoch 8 done in 447s; segmentation 0.4516 ball_loss_bce 0.0014 ball_loss_dice 0.0376 dice_volume_loss 0.0047 overall 0.4953 | crops {'mask_case': 203, 'on_segment': 168, 'failed': 10, 'random': 19, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":22563.802966457,"data":"Starting epoch 9/36 lr 7.98e-05\n"}
+,{"stream_name":"stdout","time":22982.387947518,"data":"epoch 9 done in 419s; segmentation 0.4563 ball_loss_bce 0.0011 ball_loss_dice 0.0369 dice_volume_loss 0.0045 overall 0.4988 | crops {'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":22982.393094948,"data":"Starting epoch 10/36 lr 7.72e-05\n"}
+,{"stream_name":"stdout","time":23437.191271656,"data":"epoch 10 done in 455s; segmentation 0.4498 ball_loss_bce 0.0015 ball_loss_dice 0.0363 dice_volume_loss 0.0048 overall 0.4924 | crops {'mask_case': 193, 'on_segment': 176, 'failed': 12, 'random': 19, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":23437.191339886,"data":"Starting epoch 11/36 lr 7.46e-05\n"}
+,{"stream_name":"stdout","time":23843.814492578,"data":"epoch 11 done in 407s; segmentation 0.4500 ball_loss_bce 0.0013 ball_loss_dice 0.0372 dice_volume_loss 0.0047 overall 0.4932 | crops {'mask_case': 203, 'on_segment': 166, 'failed': 9, 'random': 22, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":23843.814985828,"data":"Starting epoch 12/36 lr 7.20e-05\n"}
+,{"stream_name":"stdout","time":24266.125872131,"data":"epoch 12 done in 422s; segmentation 0.4427 ball_loss_bce 0.0012 ball_loss_dice 0.0368 dice_volume_loss 0.0036 overall 0.4842 | crops {'mask_case': 204, 'on_segment': 159, 'failed': 10, 'random': 27, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":24266.127425782,"data":"Starting epoch 13/36 lr 6.94e-05\n"}
+,{"stream_name":"stdout","time":24719.178469946,"data":"epoch 13 done in 453s; segmentation 0.4459 ball_loss_bce 0.0014 ball_loss_dice 0.0363 dice_volume_loss 0.0043 overall 0.4880 | crops {'mask_case': 193, 'on_segment': 174, 'failed': 12, 'random': 21, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":24719.179485642,"data":"Starting epoch 14/36 lr 6.68e-05\n"}
+,{"stream_name":"stdout","time":25122.886492762,"data":"epoch 14 done in 404s; segmentation 0.4534 ball_loss_bce 0.0012 ball_loss_dice 0.0363 dice_volume_loss 0.0041 overall 0.4950 | crops {'mask_case': 203, 'on_segment': 167, 'failed': 11, 'random': 19, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":25122.886528418,"data":"Starting epoch 15/36 lr 6.42e-05\n"}
+,{"stream_name":"stdout","time":25541.335623878,"data":"epoch 15 done in 418s; segmentation 0.4407 ball_loss_bce 0.0010 ball_loss_dice 0.0356 dice_volume_loss 0.0034 overall 0.4808 | crops {'mask_case': 204, 'on_segment': 168, 'failed': 11, 'random': 17, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":25541.338685219,"data":"Starting epoch 16/36 lr 6.16e-05\n"}
+,{"stream_name":"stdout","time":25964.286488299,"data":"epoch 16 done in 423s; segmentation 0.4475 ball_loss_bce 0.0012 ball_loss_dice 0.0360 dice_volume_loss 0.0040 overall 0.4887 | crops {'mask_case': 193, 'on_segment': 166, 'failed': 14, 'random': 27, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":25964.286563415,"data":"Starting epoch 17/36 lr 5.89e-05\n"}
+,{"stream_name":"stdout","time":26405.099415306,"data":"epoch 17 done in 441s; segmentation 0.4446 ball_loss_bce 0.0013 ball_loss_dice 0.0361 dice_volume_loss 0.0036 overall 0.4855 | crops {'mask_case': 203, 'on_segment': 167, 'failed': 11, 'random': 19, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":26405.100360695,"data":"Starting epoch 18/36 lr 5.63e-05\n"}
+,{"stream_name":"stdout","time":26832.58446481,"data":"epoch 18 done in 427s; segmentation 0.4366 ball_loss_bce 0.0011 ball_loss_dice 0.0358 dice_volume_loss 0.0034 overall 0.4769 | crops {'mask_case': 204, 'on_segment': 166, 'failed': 10, 'random': 20, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":26832.584844995,"data":"Starting epoch 19/36 lr 5.36e-05\n"}
+,{"stream_name":"stdout","time":27249.692408141,"data":"epoch 19 done in 417s; segmentation 0.4430 ball_loss_bce 0.0013 ball_loss_dice 0.0355 dice_volume_loss 0.0035 overall 0.4833 | crops {'mask_case': 193, 'on_segment': 170, 'failed': 12, 'random': 25, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":27249.692488775,"data":"Starting epoch 20/36 lr 5.09e-05\n"}
+,{"stream_name":"stdout","time":27668.060670507,"data":"epoch 20 done in 418s; segmentation 0.4355 ball_loss_bce 0.0012 ball_loss_dice 0.0360 dice_volume_loss 0.0037 overall 0.4763 | crops {'mask_case': 203, 'on_segment': 165, 'failed': 9, 'random': 23, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":27668.062077976,"data":"Starting epoch 21/36 lr 4.82e-05\n"}
+,{"stream_name":"stdout","time":28078.354551368,"data":"epoch 21 done in 410s; segmentation 0.4392 ball_loss_bce 0.0010 ball_loss_dice 0.0356 dice_volume_loss 0.0032 overall 0.4789 | crops {'mask_case': 204, 'on_segment': 163, 'failed': 10, 'random': 23, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":28078.355240216,"data":"Starting epoch 22/36 lr 4.55e-05\n"}
+,{"stream_name":"stdout","time":28512.957349207,"data":"epoch 22 done in 435s; segmentation 0.4285 ball_loss_bce 0.0011 ball_loss_dice 0.0340 dice_volume_loss 0.0034 overall 0.4669 | crops {'mask_case': 193, 'on_segment': 181, 'failed': 13, 'random': 13, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":28512.957389495,"data":"Starting epoch 23/36 lr 4.27e-05\n"}
+,{"stream_name":"stdout","time":28938.565490132,"data":"epoch 23 done in 426s; segmentation 0.4329 ball_loss_bce 0.0011 ball_loss_dice 0.0356 dice_volume_loss 0.0035 overall 0.4730 | crops {'mask_case': 203, 'on_segment': 166, 'failed': 9, 'random': 22, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":28938.566039298,"data":"Starting epoch 24/36 lr 4.00e-05\n"}
+,{"stream_name":"stdout","time":29372.207445015,"data":"epoch 24 done in 434s; segmentation 0.4340 ball_loss_bce 0.0011 ball_loss_dice 0.0349 dice_volume_loss 0.0033 overall 0.4733 | crops {'mask_case': 204, 'on_segment': 171, 'failed': 11, 'random': 14, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":29372.212804313,"data":"Starting epoch 25/36 lr 3.72e-05\n"}
+,{"stream_name":"stdout","time":29823.034752039,"data":"epoch 25 done in 451s; segmentation 0.4362 ball_loss_bce 0.0012 ball_loss_dice 0.0339 dice_volume_loss 0.0035 overall 0.4747 | crops {'mask_case': 193, 'on_segment': 179, 'failed': 13, 'random': 15, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":29823.036400323,"data":"Starting epoch 26/36 lr 3.44e-05\n"}
+,{"stream_name":"stdout","time":30271.65527746,"data":"epoch 26 done in 449s; segmentation 0.4310 ball_loss_bce 0.0011 ball_loss_dice 0.0345 dice_volume_loss 0.0034 overall 0.4700 | crops {'mask_case': 203, 'on_segment': 174, 'failed': 11, 'random': 12, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":30271.656809004,"data":"Starting epoch 27/36 lr 3.16e-05\n"}
+,{"stream_name":"stdout","time":30695.035480469,"data":"epoch 27 done in 423s; segmentation 0.4319 ball_loss_bce 0.0011 ball_loss_dice 0.0345 dice_volume_loss 0.0030 overall 0.4704 | crops {'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":30695.036777531,"data":"Starting epoch 28/36 lr 2.87e-05\n"}
+,{"stream_name":"stdout","time":31137.92752931,"data":"epoch 28 done in 443s; segmentation 0.4392 ball_loss_bce 0.0012 ball_loss_dice 0.0347 dice_volume_loss 0.0034 overall 0.4785 | crops {'mask_case': 193, 'on_segment': 172, 'failed': 14, 'random': 21, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":31137.929107385,"data":"Starting epoch 29/36 lr 2.58e-05\n"}
+,{"stream_name":"stdout","time":31556.10490164,"data":"epoch 29 done in 418s; segmentation 0.4220 ball_loss_bce 0.0010 ball_loss_dice 0.0352 dice_volume_loss 0.0033 overall 0.4615 | crops {'mask_case': 203, 'on_segment': 166, 'failed': 10, 'random': 21, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":31556.104942985,"data":"Starting epoch 30/36 lr 2.29e-05\n"}
+,{"stream_name":"stdout","time":31981.510418004,"data":"epoch 30 done in 425s; segmentation 0.4198 ball_loss_bce 0.0010 ball_loss_dice 0.0346 dice_volume_loss 0.0031 overall 0.4585 | crops {'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":31981.510457275,"data":"Starting epoch 31/36 lr 1.99e-05\n"}
+,{"stream_name":"stdout","time":32406.844059859,"data":"epoch 31 done in 425s; segmentation 0.4253 ball_loss_bce 0.0011 ball_loss_dice 0.0350 dice_volume_loss 0.0033 overall 0.4647 | crops {'mask_case': 193, 'on_segment': 166, 'failed': 13, 'random': 28, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":32406.845681724,"data":"Starting epoch 32/36 lr 1.69e-05\n"}
+,{"stream_name":"stdout","time":32819.612460631,"data":"epoch 32 done in 413s; segmentation 0.4285 ball_loss_bce 0.0010 ball_loss_dice 0.0345 dice_volume_loss 0.0032 overall 0.4672 | crops {'mask_case': 203, 'on_segment': 171, 'failed': 11, 'random': 15, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":32819.61386791,"data":"Starting epoch 33/36 lr 1.38e-05\n"}
+,{"stream_name":"stdout","time":33244.659477,"data":"epoch 33 done in 425s; segmentation 0.4166 ball_loss_bce 0.0010 ball_loss_dice 0.0348 dice_volume_loss 0.0025 overall 0.4549 | crops {'mask_case': 204, 'on_segment': 163, 'failed': 10, 'random': 23, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":33244.663472275,"data":"Starting epoch 34/36 lr 1.07e-05\n"}
+,{"stream_name":"stdout","time":33644.11105715,"data":"epoch 34 done in 399s; segmentation 0.4368 ball_loss_bce 0.0010 ball_loss_dice 0.0350 dice_volume_loss 0.0028 overall 0.4757 | crops {'mask_case': 193, 'on_segment': 164, 'failed': 14, 'random': 29, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":33644.111097098,"data":"Starting epoch 35/36 lr 7.42e-06\n"}
+,{"stream_name":"stdout","time":34080.270459467,"data":"epoch 35 done in 436s; segmentation 0.4259 ball_loss_bce 0.0011 ball_loss_dice 0.0352 dice_volume_loss 0.0028 overall 0.4650 | crops {'mask_case': 203, 'on_segment': 159, 'failed': 10, 'random': 28, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":34080.271483375,"data":"Starting epoch 36/36 lr 3.97e-06\n"}
+,{"stream_name":"stdout","time":34511.365728675,"data":"epoch 36 done in 431s; segmentation 0.4220 ball_loss_bce 0.0010 ball_loss_dice 0.0348 dice_volume_loss 0.0029 overall 0.4607 | crops {'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":34515.409713242,"data":"[volume_ball] exit 0 after 257.3 min; checkpoint epoch 36/36\n"}
+,{"stream_name":"stdout","time":34515.665389237,"data":"[volume_ball] last epoch report crops: {'mask_case': 204, 'on_segment': 167, 'failed': 11, 'random': 18, 'no_lesion_report': 0}\n"}
+,{"stream_name":"stdout","time":34631.642600845,"data":"baseline predict exit codes [0, 0] (1.9 min)\n"}
+,{"stream_name":"stdout","time":35009.046850145,"data":"control predict exit codes [0, 0] (1.7 min)\n"}
+,{"stream_name":"stdout","time":35380.687419958,"data":"volume predict exit codes [0, 0] (1.7 min)\n"}
+,{"stream_name":"stdout","time":35755.221215524,"data":"volume_ball predict exit codes [0, 0] (1.7 min)\n"}
+,{"stream_name":"stdout","time":36027.216780213,"data":"Writing /kaggle/working/analyze_run.py\n"}
+,{"stream_name":"stdout","time":36558.52853521,"data":"\n"}
+,{"stream_name":"stdout","time":36558.528578614,"data":"scored 1/50\n"}
+,{"stream_name":"stdout","time":36558.528584352,"data":"scored 2/50\n"}
+,{"stream_name":"stdout","time":36558.528588937,"data":"scored 3/50\n"}
+,{"stream_name":"stdout","time":36558.528593181,"data":"scored 4/50\n"}
+,{"stream_name":"stdout","time":36558.528597507,"data":"scored 5/50\n"}
+,{"stream_name":"stdout","time":36558.528611225,"data":"scored 6/50\n"}
+,{"stream_name":"stdout","time":36558.52861522,"data":"scored 7/50\n"}
+,{"stream_name":"stdout","time":36558.528618614,"data":"scored 8/50\n"}
+,{"stream_name":"stdout","time":36558.528622744,"data":"scored 9/50\n"}
+,{"stream_name":"stdout","time":36558.528626169,"data":"scored 10/50\n"}
+,{"stream_name":"stdout","time":36558.528629579,"data":"scored 11/50\n"}
+,{"stream_name":"stdout","time":36558.528633714,"data":"scored 12/50\n"}
+,{"stream_name":"stdout","time":36558.528637203,"data":"scored 13/50\n"}
+,{"stream_name":"stdout","time":36558.528640561,"data":"scored 14/50\n"}
+,{"stream_name":"stdout","time":36558.528644108,"data":"scored 15/50\n"}
+,{"stream_name":"stdout","time":36558.528647419,"data":"scored 16/50\n"}
+,{"stream_name":"stdout","time":36558.528650837,"data":"scored 17/50\n"}
+,{"stream_name":"stdout","time":36558.528654237,"data":"scored 18/50\n"}
+,{"stream_name":"stdout","time":36558.528657367,"data":"scored 19/50\n"}
+,{"stream_name":"stdout","time":36558.528660635,"data":"scored 20/50\n"}
+,{"stream_name":"stdout","time":36558.528664007,"data":"scored 21/50\n"}
+,{"stream_name":"stdout","time":36558.528667358,"data":"scored 22/50\n"}
+,{"stream_name":"stdout","time":36558.528670905,"data":"scored 23/50\n"}
+,{"stream_name":"stdout","time":36558.528674323,"data":"scored 24/50\n"}
+,{"stream_name":"stdout","time":36558.528677777,"data":"scored 25/50\n"}
+,{"stream_name":"stdout","time":36558.528681144,"data":"scored 26/50\n"}
+,{"stream_name":"stdout","time":36558.528684629,"data":"scored 27/50\n"}
+,{"stream_name":"stdout","time":36558.528688103,"data":"scored 28/50\n"}
+,{"stream_name":"stdout","time":36558.528691865,"data":"scored 29/50\n"}
+,{"stream_name":"stdout","time":36558.52869592,"data":"scored 30/50\n"}
+,{"stream_name":"stdout","time":36558.528700068,"data":"scored 31/50\n"}
+,{"stream_name":"stdout","time":36558.528704223,"data":"scored 32/50\n"}
+,{"stream_name":"stdout","time":36558.528708513,"data":"scored 33/50\n"}
+,{"stream_name":"stdout","time":36558.528712965,"data":"scored 34/50\n"}
+,{"stream_name":"stdout","time":36558.528716641,"data":"scored 35/50\n"}
+,{"stream_name":"stdout","time":36558.528719869,"data":"scored 36/50\n"}
+,{"stream_name":"stdout","time":36558.52872328,"data":"scored 37/50\n"}
+,{"stream_name":"stdout","time":36558.528726959,"data":"scored 38/50\n"}
+,{"stream_name":"stdout","time":36558.528731548,"data":"scored 39/50\n"}
+,{"stream_name":"stdout","time":36558.528736169,"data":"scored 40/50\n"}
+,{"stream_name":"stdout","time":36558.528740119,"data":"scored 41/50\n"}
+,{"stream_name":"stdout","time":36558.528743987,"data":"scored 42/50\n"}
+,{"stream_name":"stdout","time":36558.528749195,"data":"scored 43/50\n"}
+,{"stream_name":"stdout","time":36558.528753409,"data":"scored 44/50\n"}
+,{"stream_name":"stdout","time":36558.528758125,"data":"scored 45/50\n"}
+,{"stream_name":"stdout","time":36558.528762767,"data":"scored 46/50\n"}
+,{"stream_name":"stdout","time":36558.528767417,"data":"scored 47/50\n"}
+,{"stream_name":"stdout","time":36558.528772384,"data":"scored 48/50\n"}
+,{"stream_name":"stdout","time":36558.528777626,"data":"scored 49/50\n"}
+,{"stream_name":"stdout","time":36558.528782427,"data":"scored 50/50\n"}
+,{"stream_name":"stdout","time":36558.52878677,"data":"      region       model  dice_lesion_mean  dice_pancreas  lesion_recall  lesion_precision  lesion_F1  fp_per_ct  pred_vol_median  gt_vol_median\n"}
+,{"stream_name":"stdout","time":36558.528790806,"data":"    whole_ct    baseline            0.2036         0.7531         0.5882            0.2000     0.2985       2.40           4230.5         4585.5\n"}
+,{"stream_name":"stdout","time":36558.528800769,"data":"pancreas_roi    baseline            0.2036         0.7531         0.5882            0.2000     0.2985       2.40           4230.5         4585.5\n"}
+,{"stream_name":"stdout","time":36558.528804866,"data":"    whole_ct     control            0.1967         0.7605         0.5490            0.2137     0.3077       2.06           3695.5         4585.5\n"}
+,{"stream_name":"stdout","time":36558.52880876,"data":"pancreas_roi     control            0.1967         0.7605         0.5490            0.2137     0.3077       2.06           3695.5         4585.5\n"}
+,{"stream_name":"stdout","time":36558.528813075,"data":"    whole_ct      volume            0.2206         0.7593         0.7059            0.1925     0.3025       3.02           7023.0         4585.5\n"}
+,{"stream_name":"stdout","time":36558.528816953,"data":"pancreas_roi      volume            0.2206         0.7593         0.7059            0.1925     0.3025       3.02           7023.0         4585.5\n"}
+,{"stream_name":"stdout","time":36558.528820944,"data":"    whole_ct volume_ball            0.2252         0.7571         0.7059            0.1800     0.2869       3.28           8100.0         4585.5\n"}
+,{"stream_name":"stdout","time":36558.528824623,"data":"pancreas_roi volume_ball            0.2252         0.7571         0.7059            0.1800     0.2869       3.28           8100.0         4585.5\n"}
+,{"stream_name":"stdout","time":36558.528831535,"data":"       metric       region variant       model reference  mean_diff  ci_low  ci_high  wins  losses  wilcoxon_p\n"}
+,{"stream_name":"stdout","time":36558.528835302,"data":"  dice_lesion pancreas_roi     raw     control  baseline    -0.0069 -0.0214   0.0087    11      20      0.1169\n"}
+,{"stream_name":"stdout","time":36558.528838936,"data":"  dice_lesion pancreas_roi     raw      volume  baseline     0.0170 -0.0038   0.0387    26      10      0.0660\n"}
+,{"stream_name":"stdout","time":36558.528842442,"data":"  dice_lesion pancreas_roi     raw volume_ball  baseline     0.0216 -0.0022   0.0467    26      10      0.0594\n"}
+,{"stream_name":"stdout","time":36558.52884578,"data":"  dice_lesion pancreas_roi     raw    baseline   control     0.0069 -0.0084   0.0220    20      11      0.1169\n"}
+,{"stream_name":"stdout","time":36558.528849429,"data":"  dice_lesion pancreas_roi     raw      volume   control     0.0239  0.0062   0.0427    26      10      0.0136\n"}
+,{"stream_name":"stdout","time":36558.528853209,"data":"  dice_lesion pancreas_roi     raw volume_ball   control     0.0285  0.0075   0.0496    27       9      0.0035\n"}
+,{"stream_name":"stdout","time":36558.528857013,"data":"dice_pancreas pancreas_roi     raw     control  baseline     0.0073 -0.0051   0.0196    29      21      0.1433\n"}
+,{"stream_name":"stdout","time":36558.528860829,"data":"dice_pancreas pancreas_roi     raw      volume  baseline     0.0061 -0.0062   0.0189    28      22      0.2491\n"}
+,{"stream_name":"stdout","time":36558.528864609,"data":"dice_pancreas pancreas_roi     raw volume_ball  baseline     0.0040 -0.0096   0.0175    29      21      0.4043\n"}
+,{"stream_name":"stdout","time":36558.528868372,"data":"dice_pancreas pancreas_roi     raw    baseline   control    -0.0073 -0.0196   0.0048    21      29      0.1433\n"}
+,{"stream_name":"stdout","time":36558.52887228,"data":"dice_pancreas pancreas_roi     raw      volume   control    -0.0012 -0.0042   0.0016    25      25      0.6947\n"}
+,{"stream_name":"stdout","time":36558.528876113,"data":"dice_pancreas pancreas_roi     raw volume_ball   control    -0.0034 -0.0072   0.0002    21      29      0.0740\n"}
+,{"stream_name":"stdout","time":36558.528880029,"data":"figure 01_training_loss_and_lr\n"}
+,{"stream_name":"stdout","time":36558.528883605,"data":"figure 02_report_losses\n"}
+,{"stream_name":"stdout","time":36558.52889081,"data":"figure 03_time_budget\n"}
+,{"stream_name":"stdout","time":36558.528894511,"data":"figure 04_metrics_per_method\n"}
+,{"stream_name":"stdout","time":36558.528898101,"data":"figure 05_false_positives_per_ct\n"}
+,{"stream_name":"stdout","time":36558.528901685,"data":"figure 06_where_predictions_are\n"}
+,{"stream_name":"stdout","time":36558.528905288,"data":"figure 07_paired_differences\n"}
+,{"stream_name":"stdout","time":36558.528908775,"data":"figure 08_detection_by_size\n"}
+,{"stream_name":"stdout","time":36558.528912337,"data":"figure 09_report_volume_accuracy\n"}
+,{"stream_name":"stdout","time":36558.528915871,"data":"figure 10_example_slice\n"}
+,{"stream_name":"stdout","time":36558.528919412,"data":" \n"}
+,{"stream_name":"stdout","time":36558.528922857,"data":"01_training_loss_and_lr.png\n"}
+,{"stream_name":"stdout","time":36558.535673861,"data":"02_report_losses.png\n"}
+,{"stream_name":"stdout","time":36558.539349803,"data":"03_time_budget.png\n"}
+,{"stream_name":"stdout","time":36558.541938899,"data":"04_metrics_per_method.png\n"}
+,{"stream_name":"stdout","time":36558.545605702,"data":"05_false_positives_per_ct.png\n"}
+,{"stream_name":"stdout","time":36558.548192538,"data":"06_where_predictions_are.png\n"}
+,{"stream_name":"stdout","time":36558.550581125,"data":"07_paired_differences.png\n"}
+,{"stream_name":"stdout","time":36558.553570238,"data":"08_detection_by_size.png\n"}
+,{"stream_name":"stdout","time":36558.556048513,"data":"09_report_volume_accuracy.png\n"}
+,{"stream_name":"stdout","time":36558.559118666,"data":"10_example_slice.png\n"}
+,{"stream_name":"stdout","time":36558.719775856,"data":"total time 10.15 h\n"}
+,{"stream_name":"stdout","time":36558.725830737,"data":"1011M\t/kaggle/working/exp\n"}
+,{"stream_name":"stdout","time":36558.725851835,"data":"35M\t/kaggle/working/results\n"}
+,{"stream_name":"stdout","time":36558.725856391,"data":"3.0M\t/kaggle/working/logs\n"}
+,{"stream_name":"stdout","time":36558.725860117,"data":"\n"}
+,{"stream_name":"stdout","time":36558.725863738,"data":"ALL STAGES FINISHED\n"}
+,{"stream_name":"stderr","time":36562.628423354,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":36562.628453338,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":36562.830893971,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":36562.830918536,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":36563.609870241,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":36563.792680163,"data":"[NbConvertApp] Writing 2370890 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":36566.316928843,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":36567.728790675,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":36567.728819669,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":36567.729188997,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":36567.729380954,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":36567.729711213,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":36567.729892562,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":36567.730106145,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":36567.73034498,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":36567.730529423,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":36567.73073519,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":36567.730923923,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":36567.731113142,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":36567.731335238,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":36567.73163212,"data":"[NbConvertApp] Writing 1505353 bytes to __results__.html\n"}
+]
